@@ -10,40 +10,38 @@ messageBox.OpenPopup([](ImRad::ModalResult mr) {
    ...
    });
 ```
-Here we already use some useful types defined in imrad.h - button identifiers and ModalResult which is a dialog's analogy to the program exit code so we don't need to define our own types.
+Here we already use some useful types defined in `imrad.h` - button identifiers and `ModalResult` which is a dialog's analogy to the program exit code so we don't need to define our own types.
 
-Let's create a new dialog file by pressing the ![img]() button.
+Let's create a new dialog file by pressing the New File button. Then save it as `message_box.h`. ImRAD will generate `message_box.cpp` as well, implements window class named `MessageBox` and defines a global dialog instance called `messageBox`.
 
-First thing to do is to set the window to a modal popup. In ImGui modal popups are windows which upon shown cause the background to dim out and effectively block any user interaction with other windows until the current popup is dismissed. There is also a way to show nested modal dialogs but showing that is not the purpose of this wiki article. Do this by checking following property:
-![img]()
-This will instruct ImRAD to generate OpenPopup member function as well.
+First thing to do is to set the window to a modal popup. In ImGui modal popups are windows which upon shown cause the background to dim out and effectively block any user interaction with other windows until the current popup is dismissed. Do this by checking `modalPopup` property. This will instruct ImRAD to generate OpenPopup member function as well.
 
 The dialog has two parts. Message text and a row of buttons. Both of them should be centered horizontally.
 
-First let's add the Text widget. 
-![img]()
+First let's add the Text widget. As you can see Text widget already comes with an `alignment` property which will give us the centering effect but it is grayed out. That's because this property makes sense only when text width is specified as well. Because text width depends on the label which is generic let's just set it to the full window width. In ImGui you can achieve this by setting `size_x = -1` as negative values mean size relative to the right edge of the window (minus window padding). After that set the `alignment` property to `Center`.
 
-As you can see Text widget already comes with an alignment property which will allow us the centering effect but it is grayed out. That's because this property makes sense only when text width is specified as well. Because text width depends on the label which is generic let's just set it to the full window width. In ImGui you can achieve this by setting size_x = -1 as negative values mean size relative to the right edge of the window (minus window padding). After that set the alignment property to Center.
-![img]()
+<img src="https://user-images.githubusercontent.com/1256102/231098709-4535b65b-3d51-4e5d-a8ef-9dabebfe1780.png" height="85"><br><br>
 
-Because the label is configurable by the user we need to use property binding mechanism. In ImGui some properties such as CheckBox or Combo value use implicit binding as the relevant ImGui call requires a pointer to the variable to be passed in. ImGui then takes care of updating that variable whenever the state changes. In theory a single variable could also be used for the text property but for string values ImRAD supports a different kind of binding which is much more powerful. String properties and properties without implicit ImGui binding parameter can be made bindable by pressing a small white rectangle on the right. This rectangle turns to orange when binding is activated.
-![img]()
+Because the label is configurable by the user we need to use property binding mechanism. In ImGui some properties such as `Checkbox` or `Combo` value use implicit two-way binding as the relevant ImGui call requires a pointer to the variable to be passed in. ImGui then takes care of updating that variable whenever the state changes and vice versa. Other properties are made one-way bindable (e.g. variable to widget state but not the other way round) by the ImRAD code generator. 
 
-Clicking that rectangle opens a Binding dialog:
-![img]()
+These properties can be made bindable by pressing a small white rectangle on the right. This rectangle turns to orange when binding is activated. Clicking that rectangle opens a Binding dialog:
 
-Here we need to enter the binding expression for the text field. This is essentially a valid C++ expression which will be exported in the dialog code as is. In the case a target property is of a string type the binding expression takes a form of a format string which is similar to the C++20 std::format functionality but it requires mentioning the variable names directly in the substitution {} sub-expressions.
-> Note: ImRad::Format doesn't currently provide the full capability of std::format as that is available only to users using newest compilers. A detection mechanism will be provided so that std::format will be used by ImRad::Format when it's available.
+<img src="https://user-images.githubusercontent.com/1256102/231101464-4db624f9-14cb-43c6-a01f-451c26c77958.png" height="400">
+<br><br>
 
-As we just want to assign whatever was passed in by the user at the dialog invocation we create a new field called message. And use this in a binding expression for the text property.
+Here we need to enter the binding expression for the `text` field. This is essentially a valid C++ expression which will be exported in the dialog code as is. In the case a target property is of a string type the binding expression takes a form of a format string which is similar to the C++20 std::format functionality but it requires mentioning the variable names directly in the substitution {} sub-expressions. That allows you to combine multiple values or format them. 
+> Note: `ImRad::Format` doesn't currently provide the full capability of `std::format` as that is available only to users using newest compilers. In the future a detection mechanism will be provided so that `std::format` and possibly the popular `fmt library` will be used by `ImRad::Format` when available.
+
+As we just want to assign whatever was passed in by the user at the dialog invocation we create a new field called `message`. Double clicking that variable from the table will add it to the binding expression (which can also be edited manually).
 ![img]()
 
 The text widget is complete.
 
-Next comes the button row and that is more tricky. Buttons don't have alignment property and it's also possible to have several of them shown at once not just the OK button. Buttons which are not selected should be hidden. In ImGui this is traditionally achieved by calculating the position of the buttons explicitly but a more convenient way is to use the Table widget as a layout mechanism which is also often recommended by the ImGui creator. 
+Next comes the button row and that is more tricky. Buttons don't have alignment property and it's also possible to have several of them shown at once not just the OK button. Buttons which are not selected should be hidden. In ImGui this is traditionally achieved by calculating the position of the buttons explicitly but a more convenient way is to employ the `Table` widget as a layout mechanism which is also often recommended by ImGui creator. 
 
-First insert a Table widget bellow the text. Then configure the columns so that first and last column are stretchable and the middle column is fixed. This will achieve us the centering effect.
-![img]()
+First insert a Table widget bellow the text. Then configure the columns property so that first and last column are stretchable and the middle column is fixed. This will achieve us the centering effect.
+
+
 
 Then we need to insert the buttons to the middle column. ImRAD currently doesn't support specifying column directly but there is a nextColumn property instead. Checking this property causes the widget and all subsequent widgets to be moved to the next column. So after all 4 buttons are inserted (in order OK, Yes, No, Cancel) set nextColumn property of the first button and set also sameLine properties in the subsequent buttons so that they will appear to the same line. The result should look like this:
 ![img]()
