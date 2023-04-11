@@ -46,7 +46,7 @@ First insert a `Table` widget bellow the text. Don't worry about the header row 
 <img src="https://user-images.githubusercontent.com/1256102/231111225-ede2c27d-91f0-4249-8d29-9c07cd7221df.png" height="85">
 <br><br>
 
-Then configure the columns property so that first and last column are stretchable and the middle column is fixed. This will achieve us the centering effect. 
+Then configure the `columns` property so that first and last column are stretchable and the middle column is fixed. This will achieve us the centering effect. 
 
 <img src="https://user-images.githubusercontent.com/1256102/231110787-0242aef5-8051-4b7d-a5ba-76fd8d23e988.png" height="140">
 <br><br>
