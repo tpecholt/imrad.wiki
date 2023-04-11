@@ -70,3 +70,5 @@ Then go back to the main window and activate `AlwaysAutoResize` from the `flags`
 The dialog is more or less complete. When testing the dialog you will notice that for short messages the dialog may look too narrow. The minimal dialog width can be achieved by inserting a dummy widget with a desired minimal width.
 
 Have fun by using this message box in your ImGui application!
+<br><br>
+> Note: windows developers may notice strange compile errors when they try to use this dialog from the main program source. The reason is `#include <windows.h>` defines bunch of macros which clash with your identifiers. MessageBox, min, max are prominent examples. You can `#undef` these macros after including as you are probably not going to use these...  
