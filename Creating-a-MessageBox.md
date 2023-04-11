@@ -30,30 +30,43 @@ These properties can be made bindable by pressing a small white rectangle on the
 <br><br>
 
 Here we need to enter the binding expression for the `text` field. This is essentially a valid C++ expression which will be exported in the dialog code as is. In the case a target property is of a string type the binding expression takes a form of a format string which is similar to the C++20 std::format functionality but it requires mentioning the variable names directly in the substitution {} sub-expressions. That allows you to combine multiple values or format them. 
-> Note: `ImRad::Format` doesn't currently provide the full capability of `std::format` as that is available only to users using newest compilers. In the future a detection mechanism will be provided so that `std::format` and possibly the popular `fmt library` will be used by `ImRad::Format` when available.
+> Note: `ImRad::Format` doesn't currently provide the full capability of `std::format` as that is available only to users using newest compilers. In the future a detection mechanism will be provided so that `std::format` and possibly the popular `fmt` library will be used by `ImRad::Format` when available.
 
 As we just want to assign whatever was passed in by the user at the dialog invocation we create a new field called `message`. Double clicking that variable from the table will add it to the binding expression (which can also be edited manually).
-![img]()
+
+<img src="https://user-images.githubusercontent.com/1256102/231109747-e7283deb-8148-44b8-84cc-d3f99522b82b.png" height="180">
+<br><br>
 
 The text widget is complete.
 
 Next comes the button row and that is more tricky. Buttons don't have alignment property and it's also possible to have several of them shown at once not just the OK button. Buttons which are not selected should be hidden. In ImGui this is traditionally achieved by calculating the position of the buttons explicitly but a more convenient way is to employ the `Table` widget as a layout mechanism which is also often recommended by ImGui creator. 
 
-First insert a Table widget bellow the text. Then configure the columns property so that first and last column are stretchable and the middle column is fixed. This will achieve us the centering effect.
+First insert a `Table` widget bellow the text. Don't worry about the header row we will turn it off later when table content is added.
 
+<img src="https://user-images.githubusercontent.com/1256102/231111225-ede2c27d-91f0-4249-8d29-9c07cd7221df.png" height="85">
+<br><br>
 
+Then configure the columns property so that first and last column are stretchable and the middle column is fixed. This will achieve us the centering effect. 
 
-Then we need to insert the buttons to the middle column. ImRAD currently doesn't support specifying column directly but there is a nextColumn property instead. Checking this property causes the widget and all subsequent widgets to be moved to the next column. So after all 4 buttons are inserted (in order OK, Yes, No, Cancel) set nextColumn property of the first button and set also sameLine properties in the subsequent buttons so that they will appear to the same line. The result should look like this:
-![img]()
+<img src="https://user-images.githubusercontent.com/1256102/231110787-0242aef5-8051-4b7d-a5ba-76fd8d23e988.png" height="140">
+<br><br>
 
-To show only the buttons selected by the user we use property binding one more time this time for the visible property. Activate the binding dialog and create a new field called buttons. Use that field in the binding expression so OK button will set visible=buttons & ImRad::OK, Yes button will set visible=buttons & ImRad::Yes and so on. & here is a C bitwise-and operator which can be used to test if a selected flag is part of the flag set. Later when you inspect the generated code you will see that the button widgets are put inside if statement blocks depending on the binding expression added.
+Then we need to insert the buttons to the middle column. ImRAD currently doesn't support specifying column directly but there is a `nextColumn` property instead. Checking this property causes the widget and all subsequent widgets to be moved to the next column. So after all 4 buttons are inserted (in order OK, Yes, No, Cancel) set `nextColumn` property of the first button and set also `sameLine` properties in the subsequent buttons so that they will appear on the same line. Set their `size_x` to 80. The result should look like this:
 
-To complete the button functionality set their modalResult fields. Doing that will instruct ImRAD to generate code which will automatically close the dialog and send the modal result code in a callback. That will happen for all modal results except Cancel. In case of cancel ImRAD generates additional code which ensures the button will also push when pressing the Esc key but callback will not be called as pushing Cancel is similar to closing the dialog through the X button which also doesn't cause a callback call. 
+<img src="https://user-images.githubusercontent.com/1256102/231112671-6a47bbfc-ba83-412e-94c9-1188447dea68.png" height="105">
+<br><br>
 
-Then just disable table's header row as well as table borders through the flags field. To create more space between the text and buttons increase spacing property of the table to 2.
+To show only the buttons selected by the user we use property binding one more time this time for the visible property. Activate the binding dialog and create a new `int` field called `buttons`. Use that field in the binding expression so OK button will set `visible=buttons & ImRad::OK`, Yes button will set `visible=buttons & ImRad::Yes` and so on. & here is a C bitwise-and operator which can be used to test if a selected flag is part of a flag set. Later when you inspect the generated code you will see that the button widgets are put inside `if` statement blocks depending on the binding expression added.
 
-Then go back to the main window and activate AlwaysAutoResize from the flags property so the dialog resizes as need.
+To complete the button functionality set their `modalResult` fields. Doing that will instruct ImRAD to generate code which will automatically close the dialog and send the modal result code in a callback. That will happen for all modal results except `Cancel`. In case of `Cancel` ImRAD generates additional code which ensures the button will also push when pressing the `Esc` key but callback will not be called as pushing Cancel is similar to closing the dialog through the `X` button which also doesn't cause a callback call. 
 
-The dialog is more or less complete. When testing the dialog you will notice that for short messages the dialog may look too narrow. The minimal dialog width can be achieved by inserting a dummy widget with a desired minimal width. For example Text or Child widget.
+Finally disable table's header row as well as table borders through the `flags` field. To create more space between the text and buttons increase `spacing` property of the table to 2.
+
+Then go back to the main window and activate `AlwaysAutoResize` from the `flags` property so the dialog resizes as needed (depending on the label and buttons shown). Use property binding to create new `title` variable and set `title` property to `{title}`
+
+<img src="https://user-images.githubusercontent.com/1256102/231115333-b43b299a-0336-47d1-8815-c5816dd21039.png" height="90">
+<br><br>
+
+The dialog is more or less complete. When testing the dialog you will notice that for short messages the dialog may look too narrow. The minimal dialog width can be achieved by inserting a dummy widget with a desired minimal width.
 
 Have fun by using this message box in your ImGui application!
