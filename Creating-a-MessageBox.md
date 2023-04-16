@@ -18,13 +18,13 @@ First thing to do is to set the window to a modal popup. In ImGui modal popups a
 
 The dialog has two parts. Message text and a row of buttons. Both of them should be centered horizontally.
 
-First let's add the Text widget. As you can see Text widget already comes with an `alignment` property which will give us the centering effect but it is grayed out. That's because this property makes sense only when text width is specified as well. Because text width depends on the label which is generic let's just set it to the full window width. In ImGui you can achieve this by setting `size_x = -1` as negative values mean size relative to the right edge of the window (minus window padding). After that set the `alignment` property to `Center`.
+First let's add the label widget. ImGui offers two widgets here - `Text` which is able of text wrapping but has no alignment options and `Selectable` which doesn't have text wrap but offers alignment control in both directions. Choose `Selectable` and set its `horizAlignment` property to `AlignHCenter`. The widget should be already expanded to the right edge of the window because of its `size_x = 0` (in ImGui some other widgets use `size_x = -1` to achieve expansion to the right edge of the parent window):
 
 <img src="https://user-images.githubusercontent.com/1256102/231098709-4535b65b-3d51-4e5d-a8ef-9dabebfe1780.png" height="85"><br><br>
 
 Because the label is configurable by the user we need to use property binding mechanism. In ImGui some properties such as `Checkbox` or `Combo` value use implicit two-way binding as the relevant ImGui call requires a pointer to the variable to be passed in. ImGui then takes care of updating that variable whenever the state changes and vice versa. Other properties are made one-way bindable (e.g. variable to widget state but not the other way round) by the ImRAD code generator. 
 
-These properties can be made bindable by pressing a small white rectangle on the right. This rectangle turns to orange when binding is activated. Clicking that rectangle opens a Binding dialog:
+These properties can be made bindable by pressing a small white rectangle on the right. This rectangle turns orange when binding is activated. Clicking that rectangle opens a Binding dialog:
 
 <img src="https://user-images.githubusercontent.com/1256102/231101464-4db624f9-14cb-43c6-a01f-451c26c77958.png" height="400">
 <br><br>
@@ -56,18 +56,20 @@ Then we need to insert the buttons to the middle column. ImRAD currently doesn't
 <img src="https://user-images.githubusercontent.com/1256102/231112671-6a47bbfc-ba83-412e-94c9-1188447dea68.png" height="105">
 <br><br>
 
-To show only the buttons selected by the user we use property binding one more time this time for the visible property. Activate the binding dialog and create a new `int` field called `buttons`. Use that field in the binding expression so OK button will set `visible=buttons & ImRad::OK`, Yes button will set `visible=buttons & ImRad::Yes` and so on. & here is a C bitwise-and operator which can be used to test if a selected flag is part of a flag set. Later when you inspect the generated code you will see that the button widgets are put inside `if` statement blocks depending on the binding expression added.
+To show only the buttons selected by the user we use property binding one more time this time for the visible property. Activate the binding dialog and create a new `int` field called buttons. Alternatively create the field from the Class Wizard. Use that field in the `visible` binding expression so OK button will set `visible=buttons & ImRad::Ok`, Yes button will set `visible=buttons & ImRad::Yes` and so on. & here is a C bitwise-and operator which can be used to test if a selected flag is part of a flag set. Later when you inspect the generated code you will see that the button widgets are put inside `if` statement blocks depending on the binding expression added.
 
-To complete the button functionality set their `modalResult` fields. Doing that will instruct ImRAD to generate code which will automatically close the dialog and send the modal result code in a callback. That will happen for all modal results except `Cancel`. In case of `Cancel` ImRAD generates additional code which ensures the button will also push when pressing the `Esc` key but callback will not be called as pushing Cancel is similar to closing the dialog through the `X` button which also doesn't cause a callback call. 
+To complete the button functionality set their `modalResult` fields. Doing that will instruct ImRAD to generate code which will automatically close the dialog and send the modal result code in a callback. That will happen for all modal results except `Cancel`. In case of `Cancel` ImRAD generates additional code which ensures the button will also push when pressing the `Escape` key but callback will not be called as pushing Cancel is similar to closing the dialog through the `X` button which also doesn't cause a callback call. The button shortcut can be changed by editing its `shortcut` property.
 
 Finally disable table's header row as well as table borders through the `flags` field. To create more space between the text and buttons increase `spacing` property of the table to 2.
 
-Then go back to the main window and activate `AlwaysAutoResize` from the `flags` property so the dialog resizes as needed (depending on the label and buttons shown). Use property binding to create new `title` variable and set `title` property to `{title}`
+Then go back to the main window and activate `AlwaysAutoResize` from the `flags` property so the dialog resizes as needed (depending on the label and buttons shown). Use property binding to create new `title` variable and set `title` property to `{title}`.
 
 <img src="https://user-images.githubusercontent.com/1256102/231115333-b43b299a-0336-47d1-8815-c5816dd21039.png" height="90">
 <br><br>
 
-The dialog is more or less complete. When testing the dialog you will notice that for short messages the dialog may look too narrow. The minimal dialog width can be achieved by inserting a dummy widget with a desired minimal width.
+The dialog is more or less complete. To use the dialog in your app #include generated "message_box.h" and compile generated "message_box.cpp" alongside your project. After that call messageBox.Draw() from your ImGui drawing loop. The dialog invocation can be done as shown on top of this page. 
+
+When testing the dialog you will notice that for short messages the dialog may look too narrow. For now the minimal dialog width can be achieved by inserting a dummy widget with a desired minimal width. In the future window will have a size constraints property.
 
 Have fun by using this message box in your ImGui application!
 <br><br>
