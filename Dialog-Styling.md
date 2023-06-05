@@ -85,7 +85,7 @@ The dialog should currently look like this:
 
 ### Applying fonts and spacing
 
-Next set Text `wrap` when needed. Set bold and H1 font variants where appropriate. And finally apply `indentation` and `spacing`. Indentation will indent all subsequent widgets so it means after setting indentation for the first Text widget following Child widget needs to be negatively indented to achieve the zero padding effect. Spacing can be either vertical or horizontal depending on `sameLine` property of the current widget. Child window should specify `size_x = 0` and negative `size_y` to leave a certain space for dialog buttons (`size_y = -90`)
+Next set Text `wrap` when needed. Set bold and H1 font variants where appropriate by using `style.font` property. And finally apply `indentation` and `spacing`. Indentation will indent all subsequent widgets so it means after setting indentation for the first Text widget following Child widget needs to be negatively indented to achieve the zero padding effect. Spacing can be either vertical or horizontal depending on `sameLine` property of the current widget. Child window should specify `size_x = 0` and negative `size_y` to leave a certain space for dialog buttons (`size_y = -90`)
 
 The dialog now looks like this:
 
@@ -94,7 +94,7 @@ The dialog now looks like this:
 
 ### Dialog buttons
 
-Both buttons should stretch with the dialog but leave certain space around. To achieve this we use the `Table` widget as a layout mechanism. Define 5 columns (for 2 buttons and 3 gaps) and set the second and before last column as stretchable. Other 3 columns are fixed and with appropriate widths:
+Both buttons should stretch with the dialog but leave certain space around. To achieve this we use the `Table` widget as a layout mechanism. Define 5 columns (for 2 buttons and 3 gaps) and set the second and before last column as stretchable. Other 3 columns are fixed and with appropriate widths. Column names are not important as we will turn it off later:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/c112da75-a47c-4b37-a6b6-3bc1f4b1eafd)
 
