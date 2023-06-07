@@ -112,19 +112,9 @@ Save the designed dialog under some sensible such as *win_security_dlg.h*. By do
 
 ### Applying created style in your app
 
-As explained before the INI file with style description can also be used to load the style in your app. Copy the INI style from ImRAD folder to your project and use following code:
+As explained before the INI file with style description can also be used to load the style in your app. Copy the INI style from ImRAD folder to your project folder and use following code:
 ```cpp
-std::map<std::string, ImFont*> fontMap;
-ImRad::LoadStyle("dark.ini", ImGui::GetStyle(), fontMap);
-```
-the style is set and fonts are registered but the code won't link. We still need to tell the generated dialog code how to access the fonts since in the source code they are only referred to by their code names (Bold, H1). To do so implement `ImRad::GetFont(const char*)` function whose prototype is in `imrad.h`:
-```cpp
-namespace ImRad {
-ImFont* GetFont(const char* name)
-{
-   return fontMap[name];
-}
-}
+ImRad::LoadStyle("dark.ini");
 ```
 That should do the trick.
 
