@@ -6,4 +6,4 @@
   * [Custom Dialog Styles](https://github.com/tpecholt/imrad/wiki/Dialog-Styling)
   * [TODO: Hide-able Dialog Content]()
 * Data Binding
-  * [Generic MessageBox](Creating-a-MessageBox)
+  * [Generic MessageBox](https://github.com/tpecholt/imrad/wiki/Generic-MessageBox)
