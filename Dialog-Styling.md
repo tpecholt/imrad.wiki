@@ -98,7 +98,11 @@ Both buttons should stretch with the dialog but leave certain space around. To a
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/c112da75-a47c-4b37-a6b6-3bc1f4b1eafd)
 
-Insert two buttons in the same row - they will be automatically placed into the first column which is not desirable so set `nextColumn` property to both of them. That will skip the first gap column but the second button needs to skip the middle gap column as well. Currently `nextColumn` is a boolean property so we can't set it to a higher value. Instead insert a dummy widget between the buttons - for example empty `Text`. Setting its `nextColumn` = true will move the second button to the third column as we need. After buttons are positioned set their `size_x = -1`. That will cause the buttons to take all column space. Set their `size_y = 35`. Try to resize the window with mouse to see the buttons react as desired. Finally remove header row and borders from the table. 
+Insert two buttons in the same row - they will be automatically placed into the first column which is not desirable so set `nextColumn` property to both of them. That will skip the first gap column but the second button needs to skip the middle gap column as well so it should set `nextColumn=2`. After buttons are positioned set their `size_x = -1`. That will cause the buttons to take all column space. Set their `size_y = 35`. Try to resize the window with mouse to see the buttons react as desired. Finally remove header row and borders from the table. 
+
+> Note: Recently a horizontal layout helper was added. Using this tool you select 'Regular' button alignment and the table layout will be created automatically. You just need to set buttons' sizes to make them expand to the full column width.
+
+<br>
 
 Dialog looks like this:
 
