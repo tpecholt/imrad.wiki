@@ -1,4 +1,4 @@
-UPDATED: 08/21/2023
+UPDATED: 08/26/2023
 
 The goal of this tutorial is to learn about dialog styling. Let's say we want to design Windows 11 Security dialog. 
 
@@ -80,10 +80,17 @@ Set the dialog size to *520, 480*. Set the window title to *Windows Security*. Y
 
 Proceed top-down, left to right and place corresponding `Text` and `Child` widgets to achieve the structure similar to the picture below. Enter the text content without setting any other properties - we will do that later. Try to type text content without selecting the `text` property by mouse - ImRAD knows `text` is a default property so it will be selected automatically upon typing.
 
+Set Child's outerPadding to false. That will cause the parent window padding to be ignored and child window will stretch to the dialog borders so there will be no gap. The property is under the `style` section:
+
+![image](https://github.com/tpecholt/imrad/assets/1256102/e0154297-bfab-4c26-b986-361a9aeb0db7)
+
+<br>
+
 The dialog should currently look like this:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/c05fa393-0d61-495f-90b0-9236d3be6b25)
 
+<br>
 
 ### Applying fonts and spacing
 
@@ -104,7 +111,7 @@ Here we use regular alignment and double spacing. In the Hierarchy tree you can 
 
 After buttons are positioned set their `size_x = -1`. That will cause the buttons to take all available space. Set their `size_y = 35`. Try to resize the window with mouse to see the buttons react as desired. 
 
-Because the dialog is modal it is good to set the `ModalResult` property for both buttons. Setting it will close the dialog and return appropriate code in the dialog callback so the code can react on it.
+Because the dialog is modal it is good to set the `ModalResult` property for both buttons. Setting it will close the dialog and return appropriate code in the dialog callback so the app can react on it.
 <br>
 
 Finally dialog looks like this:
