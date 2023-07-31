@@ -1,4 +1,4 @@
-UPDATED 07/30/23
+UPDATED 07/31/23
 
 Here we demonstrate basic data binding and filtering with the Table widget.
 
@@ -33,7 +33,7 @@ Insert 3 new Text widgets into the table. Set *nextColumn = 1* for the second an
 
 After that set their *text* properties so that they bind to our variables. You can type the expression directly in the property or click the square button on right to do it in the binding dialog. Because the text property is a string value we need to put the variables inside `{}` brackets. Variable binding with formatting flags is also possible. You can add a dependency to popular `fmt` library and compile your app with *IMRAD_WITH_FMT* but this is not needed here. 
 
-In this case we configured a *one-way binding* because the GUI gets updated from your variables but because we used Text widgets user is not able to change the texts. 
+In this case we configured a **one-way binding**. The GUI gets updated from your variables but because we used Text widgets user is not able to change the texts. 
 
 1. text = `{i+1}.` By entering this expression you refer to the table's row variable `i`. Generated code will increment this variable for each row. Because the variable starts at 0 we +1
 
@@ -51,7 +51,13 @@ Finally setup table filtering. Table widget has a *rowFilter* property for that.
 
 `data[i].name.find(filter) != std::string::npos`
 
-Unfortunately std::string doesn't provide case insensitive comparison but it's enough for a small demo. (You can use boost::ifind_first or any other function if that's available in your app).
+Unfortunately std::string doesn't provide case insensitive comparison but it's enough to demonstrate how it works. You can use `boost::ifind_first` or any other function if that's available in your app.
+
+Later try to use a special filtering widget which is also supported by ImRAD - change Input's *type* to *ImGuiTextFilter*. Then use following *rowFilter* expression:
+
+`filter.PassFilter(data[i].name.c_str())`
+
+this will do case insensitive comparison and supports multiple patterns (with ,) and exclusions (with -) as well.
 
 <br>
 
