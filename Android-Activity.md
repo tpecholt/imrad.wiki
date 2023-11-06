@@ -20,7 +20,13 @@ Unlike VS Android Studio worked from the beginning without single issue. You can
 
 ## Android App Structure
 
-Although it may be possible to develop Native Activity in 100% C++ I advise against it. Calling java API through JNI is no fun and can quickly become tedious to write. Therefore it's better to implement Native Activity code in Java (or Kotlin). And add few important methods which wrap desired functionality behind simple API which can be called easily through JNI. Apart from that you need to create Android manifest with certain options set and add C++ shared library into the project.
+Although it may be possible to develop Native Activity in 100% C++ I advise against it. Calling complicated java API through JNI is no fun and quickly becomes tedious to write. Therefore it's better to implement Native Activity code in Java (or Kotlin). So you will have:
+
+* Java activity class with a few important methods to wrap the desired functionality behind simple API which can be called easily through JNI. 
+
+* Android manifest with certain options set. 
+
+* C++ shared library built by CMake. This library should contain *main.cpp* with ImGui initialization, *ImGui source* codes and *Activity classes* designed by ImRAD.
 
 main.cpp code, java activity code and android manifest can be generated automatically within ImRAD by choosing the last option from the New File Menu. C++ Activity class code can be designed by using the Activity - Android option. Be sure to move these files to their appropriate directories.
 
@@ -28,7 +34,7 @@ main.cpp code, java activity code and android manifest can be generated automati
 
 ### MainActivity.java
 
-Generated code is based on the original ImGui android [example](https://github.com/ocornut/imgui/blob/master/examples/example_android_opengl3/android/app/src/main/java/MainActivity.kt) but extended with additional functionality or fixes
+Generated code is based on the original ImGui android [example](https://github.com/ocornut/imgui/blob/master/examples/example_android_opengl3/android/app/src/main/java/MainActivity.kt) but extended with additional functionality and fixes.
 
 Generated MainActivity class contains:
 
@@ -38,13 +44,13 @@ Generated MainActivity class contains:
 
 * `dispatchKeyEvent()` - to correctly catch input of unicode characters `getUnicodeChar()` needs to be called and this is available only in java API so we do it here and store the characters in the queue. In my case for certain characters with diacritics ACTION_MULTIPLE was fired so I tried to process it as well.
 
-* `getDpi()` - returns screen DPI for ImGui UI scaling
+* `getDpi()` - returns screen DPI for ImGui UI scaling. Scaling is enabled by using dp units instead of pixel units and this is ImRAD default for android activities.
 
-* `showMessage()` - shows a toast message, e.g. informational message which disappears in few seconds
+* `showMessage()` - shows a toast message, e.g. informational message which disappears in few seconds. This can be handy.
 
-* `pollUnicodeChar()` - returns the unicode character press
+* `pollUnicodeChar()` - returns the unicode character press from the queue.
 
-* `OnKeyboardShown()` - although in C++ code we show or hide the keyboard when desired (based on `io.WantTextInput` value) it is possible the user dismissed the keyboard by pressing the back button. This callback implemented in C++ will be called to react on that. As there is no direct way to know that the code installs GlobalLayoutListener and reacts on visible display frame changes.
+* `OnKeyboardShown()` - although in C++ code we show or hide the keyboard when desired (based on `io.WantTextInput` value) it is possible the user dismissed the keyboard by pressing the back button. This callback implemented in C++ will be called to react on that. As there is no direct way to know keyboard shown status the code installs *GlobalLayoutListener* and reacts on visible display frame changes.
 
 ### AndroidManifest.xml
 
@@ -52,10 +58,33 @@ This is a standard android manifest with few important options:
 
 * `icons`, `label` - specify this for your app
 
-* `theme` such as `@android:style/Theme.NoTitleBar.Fullscreen`. This will let the app to draw to the whole screen minus the title bar on top.
+* `activity/name` - dotted name of the Java activity class
 
-* `android.app.lib_name` - specifies the name of the C++ shared object (without the `lib` prefix)
+* `activity/theme` such as `@android:style/Theme.NoTitleBar.Fullscreen`. This will let the app to draw to the whole screen minus the title bar on top.
 
-### main.cpp
+* `meta-data/android.app.lib_name` - specifies the name of the C++ shared object (without the `lib` prefix)
 
+### Shared library 
 
+#### main.cpp
+
+Generated main.cpp is based on the [original](https://github.com/ocornut/imgui/blob/master/examples/example_android_opengl3/main.cpp) example but extended with more functionality.
+
+TODO
+
+#### ImGui
+
+Official ImGui already contains Android OpenGL3 backend so we use it here. There are however some known issues:
+
+* buttons rendered as clicked after being released - described [here](https://github.com/ocornut/imgui/issues/6627). As suggested adding
+additional `io.AddMousePosEvent(-FLT_MAX, -FLT_MAX);` call fixes the issue. The fix remains to be merged into the master branch.
+
+* content scrolling without scrollbars - discussed [here](https://github.com/ocornut/imgui/issues/6854)
+  
+#### Activity classes
+
+Add files generated by ImRAD. Usage of an activity class is similar to other window classes generated by ImRAD. But there are two differences:
+
+* UI scaling -
+
+* Currently no Open, Close methods - 
