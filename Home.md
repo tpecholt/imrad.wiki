@@ -15,5 +15,5 @@
   * [Table Filter](https://github.com/tpecholt/imrad/wiki/Table-Filter) 
 
 **Android Experiments**
-  * [First Steps](https://github.com/tpecholt/imrad/wiki/Android-Activity)
+  * [First Activity](https://github.com/tpecholt/imrad/wiki/Android-Activity)
   
