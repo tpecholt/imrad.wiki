@@ -1,5 +1,3 @@
-## Overview
-
 In this tutorial I will demonstrate some typical UI scenarios which you encounter while designing your Android app. Namely the side panel, toolbar and buttons swap, table with records, row selection and slide scrolling and an overlay button.
 
 Since this example involves more laborious UI I will try to keep the description concise.
@@ -222,7 +220,7 @@ Because we used data binding many properties like widget colors, labels and visi
   ```
 
 We also need to implement `Table.OnBeginRow`. We can use it for 
-* injecting a special row - "Inbox" label should be shown before the first email. It seems "Inbox" fits into the first column so all is well. If you need to show longer text try to Push/PopClipRect first
+* injecting a special row - "Inbox" label should be shown before the first email. It seems "Inbox" fits into the first column so all is well. If you need to show longer text try to `Push/PopClipRect` first
 * highlighting the entire row when email is selected
 ```
 if (!row) {
