@@ -8,7 +8,10 @@ For basic understanding and Android project setup please follow the [previous tu
 
 ### Initial Setup
 
-We can start by creating an `Activity` window. Save it under some sensible name. 
+We can start by creating an `Activity` window. Save it under some sensible name. Then set:
+* style.padding = 8 8 
+* style.scrollbarSize = 5
+* style.spacing = 7 4
 
 Units should be set to `dp` which means density independent pixel e.g. pixel whose actual dimension will be adjusted depending on the device DPI. 
 
@@ -167,12 +170,14 @@ Place a Table widget under the Child panels. Insert one *Button*, 3 *Texts* and 
   * text = `{data[row].from}` 
 * Subject, Body Texts 
   * similar but in default font
-* Date, Star Selectables
+* Date Selectable
   * we use Selectables for right alignment
   * style.color = `ImGui::GetStyleColorVec4(data[row].unread ? ImGuiCol_Text : ImGuiCol_TextDisabled)`
   * label = `{data[row].date}`
   * horizAlignment = AlignRight
   * allowOverlap = true (widgets from the 3rd column are in the area of the overlay button so we need to specify this to let the button stay above) 
+* Star Selectable
+  * similar
 
 ### Overlay "New" Button
 
@@ -239,7 +244,7 @@ TODO
 
 ## Usage
 
-in main.cpp #include your activity header. Generate some email data like this:
+in main.cpp #include your activity header. Fill in some email data like this:
 ```
 mailList.data = {
   {"IndiGo", "Indigo Survey", "Dear 6E Customer, Thank you for choosing", "8:03 AM", IM_COL32(208, 104, 91, 255), true},
