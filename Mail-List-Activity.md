@@ -10,35 +10,26 @@ For basic understanding and Android project setup please follow the [previous tu
 
 We can start by creating an `Activity` window. Save it under some sensible name. Then set:
 * style.padding = 8 8 
-* style.scrollbarSize = 5
+* style.scrollbarSize = 5 (android scrollbars are thin)
 * style.spacing = 7 4
 
 Units should be set to `dp` which means density independent pixel e.g. pixel whose actual dimension will be adjusted depending on the device DPI. 
 
-To be able to see the android icons while designing we need to create a new style with icon font loaded first. So clone the dark style and give it a name "android". Locate the style INI file in the *ImRad/style* directory. Check that the google icon fonts exist in the same directory (`MaterialIcons-Regular.ttf`) and if not download it from the internet. Next open the `android.ini` and modify it. You can experiment with colors for example I set these few colors:
-
-```
-Text = 225 227 223 255
-TextDisabled = 166 172 167 255
-WindowBg = 26 26 26 255
-FrameBg = 39 47 42 255
-Button = 39 47 42 255 
-```
-
-But what we really need is to specify our fonts. First the default font should be `Roboto-Regular` size 18. After that specify the `MaterialIcons-Regular` font under the same name so it gets merged into one. For icon fonts you need to specify icon ranges and in this case specify also the glyph offset so that the icons will look centered in the buttons:
+To be able to see the android icons while designing we need to create a new style with icon font loaded first. So clone the dark style and give it a name "android". Locate the style INI file in the *ImRad/style* directory. Check that the google icon fonts exist in the same directory (`MaterialIcons-Regular.ttf`) and if not download it from the internet. Next open the `android.ini` and modify it. You can experiment with colors but what we really need is to specify our fonts. First the default font should be `Roboto-Regular` size 18. After that specify the `MaterialIcons-Regular` font under the same name so it gets merged into one and icons can be used without switching the font. For icon fonts you need to specify icon ranges and in this case specify also the glyph offset so that the icons will look centered in the buttons:
 ```
 [fonts]
 Default = "Roboto-Regular.ttf" size 18
 Default = "MaterialIcons-Regular.ttf" size 18 range 57344 63743 goffset 0 4
 ```
 
-Because our UI requires more fonts add H1 and small variants:
+Because our UI requires more fonts add H1, H1Bold and Bold variants:
 ```
 H1 = "Roboto-Regular.ttf" size 21
 H1 = "MaterialIcons-Regular.ttf" size 21 range 57344 63743 goffset 0 4
-Small = "Roboto-Regular.ttf" size 16
+H1Bold = "Roboto-Medium.ttf" size 21
+Bold = "Roboto-Medium.ttf" size 18
 ```
-By doing this ImRAD will be able to load the fonts and use them during designing. The fonts will also be pulled in the generated code - see the `Push/PopFont` calls later. To make it work in the app you should either `ImRad::LoadStyle()` in your code or load the fonts on your own but ensure their code names match (it is stored in `ImFontConfig::Name`) 
+By doing this ImRAD will be able to load the fonts and use them during UI design. The fonts will also be pulled in the generated code - see the `Push/PopFont` calls later. To make it work in the app you should either `ImRad::LoadStyle()` in your code or load the fonts on your own but ensure their code names match (it is stored in `ImFontConfig::Name`) 
 
 
 ### Activity Layout
@@ -166,10 +157,10 @@ Place a Table widget under the Child panels. Insert one *Button*, 3 *Texts* and 
   * size_x = size_y = 40
 * From Text
   * style.color = `ImGui::GetStyleColorVec4(data[row].unread ? ImGuiCol_Text : ImGuiCol_TextDisabled)` (default text color when the mail is unread otherwise disabled text color)
-  * style.font = H1
+  * style.font = `ImRad::GetFontByName(data[row].unread ? "H1Bold" : "H1")` 
   * text = `{data[row].from}` 
 * Subject, Body Texts 
-  * similar but in default font
+  * similar but in default or bold font
 * Date Selectable
   * we use Selectables for right alignment
   * style.color = `ImGui::GetStyleColorVec4(data[row].unread ? ImGuiCol_Text : ImGuiCol_TextDisabled)`
@@ -240,7 +231,25 @@ if (data[row].checked)
 
 ## Side Panel
 
-TODO
+create a new Popup window. Save it under the name "left_panel.h". Set:
+* padding = 20 8
+* border = 0
+* spacing = 6 25
+* flags |= AlwaysAutoResize
+* placement = Left
+* animate = true (this will generate additional code mimicking android behavior - animation when the panel is being shown or hidden and allows for slide response)
+
+In the activity add following event handler:
+* Sandwich Button.OnChange
+```
+leftPanel.OpenPopup();
+```
+
+also add `#include "left_panel.h"`. Then find the code line labeled with comment "TODO: Add Draw calls of dependent windows here" and add
+```
+leftPanel.Draw();
+```
+
 
 ## Usage
 
@@ -264,7 +273,7 @@ then call `mailList.Draw()` in your event loop.
 
 ## Screenshots
 
-![screen1](https://github.com/tpecholt/imrad/assets/1256102/5ea33898-925d-4229-ad90-73fe5a9dc02c)
+![screen1](https://github.com/tpecholt/imrad/assets/1256102/a2de74a8-ff9a-400a-ba97-e2e228d371be)
 ![screen2](https://github.com/tpecholt/imrad/assets/1256102/1ebbe5eb-eb84-4217-b270-7096fd3fa65e)
 ![left-panel](https://github.com/tpecholt/imrad/assets/1256102/3579cbb6-0f1e-4ce3-b833-5df810ed14d7)
 
