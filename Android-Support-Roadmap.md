@@ -1,6 +1,6 @@
-## Status
+## Development Status
 
-Recently ImRAD was enhanced to generate GUI code for Android devices. Although ImGui officially supports Android platform it has very rough edges out of the box. 
+Recently ImRAD was enhanced to generate GUI code for Android devices. Although ImGui officially supports Android platform it is a minimal effort approach and it has very rough edges out of the box. 
 
 ImRAD supplies additional routines both in *imrad.h* and in *MainActivity.java* which fix important usability issues and add new functionality such as scrolling by dragging and animations.
 
@@ -18,7 +18,7 @@ TODO: pictures
 
 ### General
 
-* [X] generate main.cpp, MainActivity.java, AndroidManifest.xml
+* [X] [generate main.cpp, MainActivity.java, AndroidManifest.xml](https://github.com/tpecholt/imrad/assets/1256102/55d132f9-d593-4a1e-b127-39e1fd947f74)
 
 * [X] generate Material font loading code 
 
