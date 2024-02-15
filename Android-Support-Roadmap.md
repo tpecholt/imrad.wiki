@@ -36,6 +36,8 @@ TODO: pictures
 
 * [X] scroll Child content by dragging
 
+* [ ] scrolling animation after end of dragging
+
 * [X] hide Table/Child scrollbars when not dragged
 
 * [X] anchor popup windows to the side of an activity
@@ -48,7 +50,7 @@ TODO: pictures
 
 * [ ] animate activity transitions
 
-* [ ] drop down button menus
+* [ ] drop down menu buttons
 
 * [ ] animate drop down menu
 
@@ -62,4 +64,4 @@ TODO: pictures
 
 * [X] react on keyboard action button
 
-* [ ] show native TextEdit in place of ImGui Input to support all IME features such as text prediction, cursor zoom, proper text cursor color etc.
+* [ ] show native TextEdit in place of ImGui Input to support all IME features such as text prediction, cursor zoom, cursor color etc.
