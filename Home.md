@@ -2,9 +2,10 @@
 
 **Basics**
   * [Window Types](https://github.com/tpecholt/imrad/wiki/Window-Types)
-  * [Menu Creation](https://user-images.githubusercontent.com/1256102/235293342-0fc1b17d-2238-4a2b-8d0d-b9e198365621.gif)
+  * [Widget Insertion](https://github.com/tpecholt/imrad/wiki/Widget-Insertion)
   * [Horizontal Layout Helper](https://github.com/tpecholt/imrad/assets/1256102/82633d08-de61-44cd-9a1d-22820b793412)
-
+  * [Menu Creation](https://user-images.githubusercontent.com/1256102/235293342-0fc1b17d-2238-4a2b-8d0d-b9e198365621.gif)
+  
 **UI, Styling**
   * [Splitter](https://github.com/tpecholt/imrad/wiki/Splitter)
   * [Custom Dialog Styles](https://github.com/tpecholt/imrad/wiki/Dialog-Styling)
@@ -17,5 +18,5 @@
 **Android Experiments**
   * [Android Support Roadmap](https://github.com/tpecholt/imrad/wiki/Android-Support-Roadmap)
   * [First Activity](https://github.com/tpecholt/imrad/wiki/Android-Activity)
-  * [Mail List](https://github.com/tpecholt/imrad/wiki/Mail-List-Activity)
+  * [Mail List Example](https://github.com/tpecholt/imrad/wiki/Mail-List-Activity)
   
