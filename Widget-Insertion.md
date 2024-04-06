@@ -1,23 +1,25 @@
 ## Working with Widgets
 
 Most widgets (button, checkbox, child...) can be placed onto the window in several ways:
-* standard layout mode - widget will be placed either on the same line or next line
-* column layout mode - widgets will be placed in columns that is the x-coordinate of widgets in the column are equal
-* free-positioning mode - widget will be aligned to the parent's corner and it will float above other widgets
+
+* **standard layout** mode - widget will be placed either on the same row or create a new row
+* **column layout** mode - widgets will be placed in columns that is the x-coordinate of leftmost widgets in the column are equal. Two widgets currently support column mode layout (*Child, Table*).
+* **free-positioning** mode - widget will be aligned to the parent's window corner and it will float above other widgets 
 
 Size of the widgets in each dimension can be either:
-* fixed
-* anchored to the parent's right/bottom edge
 
-If the desired window layout is not too complicated you can usually achieve it by combining these techniques. You can also insert child windows to group widgets together.
+* **fixed**
+* **anchored** to the parent's right/bottom edge
 
-For horizontal layout it is sometimes easier to use hidden Table widget and specify which columns will expand and which will have the size fixed. The easiest way to utilize Table for horizontal layout is through the horizontal layout helper accessible from the ImRAD toolbar. This is demonstrated in separate tutorial. 
+## 
+
+## Widget Placement
 
 ### Standard Layout
 
 This is the default layout supported by ImRAD. 
 
-New widget can be placed to the right side of existing widget (`ImGui::SameLine`) or as the first widget in the new row. Window padding and spacing will be respected. After selecting the widget from the Palette and moving cursor above the window observe that horizontal / vertical / rectangular marker appear. 
+New widget can be placed to the side of an existing widget (`ImGui::SameLine`) or as the first widget in the new row above or below. Window padding and spacing is respected. After selecting new widget from the Palette move cursor above the window and observe that horizontal / vertical / rectangular marker appear. 
 
 Rectangular marker is shown when the widget is going to be the first widget in its parent:
 
@@ -27,7 +29,7 @@ Vertical marker is shown when widget will be placed in the same row:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/e845487c-7fcf-4313-bc5f-a6fc039eaf9f)
 
-Horizontal marker is shown when the widget will be placed in the new row:
+Horizontal marker is shown when the widget will be placed in a new row:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/3ae83595-af69-4f72-bed8-098385c08c15)
 
@@ -35,25 +37,31 @@ When widget is placed inside another widget (such as Child widget) markers chang
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/4ce32e2c-ef79-4140-8225-7855e1391a75)
 
+### 
+
 ### Column Layout
 
 Columns layout widgets in such a way that first widgets on each row in the column will be positioned on the same x-coordinate.
 
 Currently these two widgets allow to layout their children in columns:
 
-* **Child** - uses original ImGui column functionality which is probably deprecated by now but it can still be occasionally useful. You can specify column count and optional column border.
+* **Child** - uses original ImGui column functionality which ImGui probably deprecated by now but it can still be occasionally useful. You can specify column count and optional column border. 
 
-* **Table** - uses configurable columns which allow to specify stretch or fixed policy through the Table Columns dialog. When table borders are hidden Table can be used as a more advanced layout mechanism. In simple cases Table can be created automatically by using the Horizontal Layout Helper.
+* **Table** - uses configurable columns which allow to specify stretch or fixed policy through the Table Columns dialog. When table borders and header is hidden Table can be used as a general layouting mechanism. In simple cases such Table can be created automatically by using the Horizontal Layout Helper from the toolbar.
 
 To use columns first set the column properties in one of these two parent widgets. Then when you are inserting a child widget follow the markers as usual. To specify the widget belongs to the next column set its **nextColumn** property. This will also shift all subsequent widgets to their next columns:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/1b49bd3d-891c-445e-bcff-ff8784eb4b70)
 
-### Padding, spacing, Indent
+Here the new widget will be inserted as last in the first column. If you set its nextColumn it will move the widget to the next column and other widgets will be shifted too. The checkbox from the last column will move into the first column but second row.
 
-The benefit of standard layout is inserted widgets will respect window padding (gap from the parent borders) and spacing (gap between widgets). This way your dialogs will look consistent. You can edit these values in parent widget style property.
 
-Here the -1 values mean the values are taken from its parent widget. For a top-window widget it means the values are taken from the global style such as Dark style or custom style as selected from the Style combo box.
+
+### Padding - Spacing - Indent
+
+The benefit of standard layout is inserted widgets will always respect **window padding** (gap from the parent borders) and **spacing** (gap between widgets). This way your dialogs look stay consistent. You can edit these values in parent widget **style** property or globaly in the custom style INI file. You can also specify a gap in multiplies of these values by using the widget **spacing/indent** property. 
+
+### 
 
 ### Free Positioning
 
@@ -63,10 +71,44 @@ When inserting a widget press and hold the Ctrl key. The mouse cursor will chang
 
 Alternatively you can switch a widget into free positioning by checking its **overlayPos** property. 
 
-### Fixed Size
+Holding Ctrl will work even when copy pasting widget from clipboard.
 
-TODO
 
-### Anchored Size
 
-TODO
+## Widget's Size
+
+Some widgets don't allow to specify size at all f.e. *Text, Checkbox or Radio Button* widgets. It's because ImGui calculates size from the label dimensions.
+
+Other widgets like *Input, Combo or ProgressBar* allow to specify horizontal **size_x**.  ImRAD follows ImGui convention which is:
+
+* size_x = 0 requests some sort of **default width** but the meaning can already differ from widget to widget.  
+  
+  * Button size_x=0 will cause the size to be calculated from its label dimension (you can add leading and trailing white space to the label to achieve margins). 
+  
+  * Table size_x=0 means take all available width (**anchoring**). 
+  
+  * Input size_x=0 means take all available width except a fixed gap for a potential label on the right side of the widget (**anchoring**).
+  
+  * *Because in ImGui the meaning of zero size value varies I don't recommend to use it for anchoring*
+
+* size_x > 0 specifies **fixed width**. For example ImRAD sets Input's size_x=200 by default.
+
+* size_x < 0 specifies **anchoring** to the right border of the parent. You can use this to make the widget stretch but leave a gap which stays constant when window size changes. Setting size_x = -1 (e.g. the smallest negative value) can be interpreted as full stretch as 1px gap is not noticeable by the user and it is often used for this reason.
+
+Several widgets allow to set both **size_x** and **size_y**. For example *Multiline input, Child, Table.*
+
+When the size value is negative and the selected widget size is anchored to the right or bottom edge of its parent ImRAD will visualize it by painting the parent edge in red color:
+
+![image](https://github.com/tpecholt/imrad/assets/1256102/c312dd90-d5e4-4ceb-93df-1785c5a7afa1)
+
+Anchoring can also be activated by resizing the widget with mouse and bringing widget's edge to the parent's edge. 
+
+## Dialog Units
+
+All the overlay positions and all size values are set in chosen dialog units. The default unit for a new winow is **px** (pixel) and the default unit for Android Activity is **dp** (device independent pixel) but you can change it from the toolbar. 
+
+dp is meant to be roughly equal to the px on a medium density screen. On devices with  different screen density (such as phones) a custom scaling factor is applied. Switching dialog unit to dp causes the generated code to multiply dimension values by `ImRad::IOUserData::dpiScale`. If you let ImRAD to generate Android *main.cpp* you can see the dpiScale is calculated from device DPI. 
+
+Style values such as padding, spacing can be DPI-scaled by calling `ImGuiStyle::ScaleAllSizes`.
+
+For DPI aware UI you also need to scale the fonts upon loading.  
