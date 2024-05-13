@@ -11,8 +11,6 @@ Size of the widgets in each dimension can be either:
 * **fixed**
 * **anchored** to the parent's right/bottom edge
 
-## 
-
 ## Widget Placement
 
 ### Standard Layout
@@ -37,7 +35,6 @@ When widget is placed inside another widget (such as Child widget) markers chang
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/4ce32e2c-ef79-4140-8225-7855e1391a75)
 
-### 
 
 ### Column Layout
 
@@ -53,15 +50,8 @@ To use columns first set the column properties in one of these two parent widget
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/1b49bd3d-891c-445e-bcff-ff8784eb4b70)
 
-Here the new widget will be inserted as last in the first column. If you set its nextColumn it will move the widget to the next column and other widgets will be shifted too. The checkbox from the last column will move into the first column but second row.
+Here the new widget will be inserted as last in the first column. If you set its nextColumn it will move the widget to the next column and other widgets will be shifted too (because currently the nextColumn property of the next widget is not reset). The checkbox from the last column will move into the first column but second row.
 
-
-
-### Padding - Spacing - Indent
-
-The benefit of standard layout is inserted widgets will always respect **window padding** (gap from the parent borders) and **spacing** (gap between widgets). This way your dialogs look stay consistent. You can edit these values in parent widget **style** property or globaly in the custom style INI file. You can also specify a gap in multiplies of these values by using the widget **spacing/indent** property. 
-
-### 
 
 ### Free Positioning
 
@@ -69,19 +59,29 @@ When inserting a widget press and hold the Ctrl key. The mouse cursor will chang
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/c5ef2771-8209-4116-bb0e-a19498c3f5d5)
 
-Alternatively you can switch a widget into free positioning by checking its **overlayPos** property. 
+Alternatively you can switch a widget into free positioning by checking its **overlayPos** property. Positivity or negativity of *pos_x/y* values will determine the referenced parent corner. 
 
 Holding Ctrl will work even when copy pasting widget from clipboard.
 
+## Padding - Spacing - Indent
 
+The benefit of standard and column layout is inserted widgets will always respect **window padding** (gap between the parent borders and widget) and **spacing** (inner gap between widgets). This way your dialogs stay consistent. 
+
+You can edit these values in parent widget **style** property or globally in the custom style INI file. You can also specify a gap in multiplies of these values by using the widget **spacing/indent** property. 
 
 ## Widget's Size
 
-Some widgets don't allow to specify size at all f.e. *Text, Checkbox or Radio Button* widgets. It's because ImGui calculates size from the label dimensions.
+Some widgets don't allow to specify size at all f.e. *Text, Checkbox or Radio Button* widgets. It's because ImGui calculates size from their label dimensions (use *Selectable* as a *Text* widget replacement when setting size or alignment is required).
 
-Other widgets like *Input, Combo or ProgressBar* allow to specify horizontal **size_x**.  ImRAD follows ImGui convention which is:
+Other widgets like *Input, Combo or ProgressBar* allow to specify horizontal **size_x** only.  
 
-* size_x = 0 requests some sort of **default width** but the meaning can already differ from widget to widget.  
+ImRAD follows ImGui convention which is:
+
+* size_x > 0 specifies **fixed width**. For example ImRAD sets Input's size_x=200 by default.
+
+* size_x < 0 specifies **anchoring** to the right border of the parent widget. You can use this to make the widget stretch but leave a gap which stays constant when window size changes. Setting size_x = -1 (e.g. the smallest negative value) can be interpreted as a full stretch as 1px gap is not noticeable by the user and it is often used for this purpose.
+
+* size_x = 0 requests some sort of **default width** but the exact meaning can differ from widget to widget (as implemented in ImGui). For example:
   
   * Button size_x=0 will cause the size to be calculated from its label dimension (you can add leading and trailing white space to the label to achieve margins). 
   
@@ -89,13 +89,10 @@ Other widgets like *Input, Combo or ProgressBar* allow to specify horizontal **s
   
   * Input size_x=0 means take all available width except a fixed gap for a potential label on the right side of the widget (**anchoring**).
   
-  * *Because in ImGui the meaning of zero size value varies I don't recommend to use it for anchoring*
+  Because in ImGui the meaning of zero size value varies I don't recommend to use it for anchoring at all.
 
-* size_x > 0 specifies **fixed width**. For example ImRAD sets Input's size_x=200 by default.
 
-* size_x < 0 specifies **anchoring** to the right border of the parent. You can use this to make the widget stretch but leave a gap which stays constant when window size changes. Setting size_x = -1 (e.g. the smallest negative value) can be interpreted as full stretch as 1px gap is not noticeable by the user and it is often used for this reason.
-
-Several widgets allow to set both **size_x** and **size_y**. For example *Multiline input, Child, Table.*
+Several widgets allow to set both **size_x** and **size_y**. For example *Multiline Input, Child, Table.*
 
 When the size value is negative and the selected widget size is anchored to the right or bottom edge of its parent ImRAD will visualize it by painting the parent edge in red color:
 
@@ -109,6 +106,9 @@ All the overlay positions and all size values are set in chosen dialog units. Th
 
 dp is meant to be roughly equal to the px on a medium density screen. On devices with  different screen density (such as phones) a custom scaling factor is applied. Switching dialog unit to dp causes the generated code to multiply dimension values by `ImRad::IOUserData::dpiScale`. If you let ImRAD to generate Android *main.cpp* you can see the dpiScale is calculated from device DPI. 
 
-Style values such as padding, spacing can be DPI-scaled by calling `ImGuiStyle::ScaleAllSizes`.
+DPI aware UI should:
 
-For DPI aware UI you also need to scale the fonts upon loading.  
+* Use *dp* units in all windows
+* Calculate `IOUserData::dpiScale` factor from your screen density (generated android main.cpp does this for you)
+* Scale style dimension values such as padding, spacing by calling `ImGuiStyle::ScaleAllSizes` (generated android main.cpp does this for you).
+* Scale fonts upon loading (generated android main.cpp does this for you).  
