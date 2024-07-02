@@ -45,9 +45,9 @@ Currently these two widgets allow to layout their children in columns:
 
 * **Child** - uses original ImGui column functionality which ImGui probably deprecated by now but it can still be occasionally useful. You can specify column count and optional column border. 
 
-* **Table** - uses configurable columns which allow to specify stretch or fixed policy through the Table Columns dialog. When table borders and header is hidden Table can be used as a general layouting mechanism. In simple cases such Table can be created automatically by using the Horizontal Layout Helper from the toolbar but usually box layouts as introduced in ImRAD 0.8 may be a more natural option.
+* **Table** - uses configurable columns which allow to specify stretch or fixed policy through the Table Columns dialog. When table borders and header is hidden Table can be used as a general layouting mechanism. In simple cases such Table can be created automatically by using the Table Layout Helper from the toolbar but usually box layouts as introduced in ImRAD 0.8 are a more natural option.
 
-To use columns first set the column properties in one of these two parent widgets. Then when you are inserting a child widget follow the markers as usual. To specify the widget belongs to the next column set its **nextColumn** property. This will also shift all subsequent widgets to their next columns:
+To use column layout first set the column properties in one of these two parent widgets. Then when you are inserting a child widget follow the markers as usual. To specify the widget belongs to the next column set its **nextColumn** property. This will also shift all subsequent widgets to their next columns:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/1b49bd3d-891c-445e-bcff-ff8784eb4b70)
 
@@ -86,13 +86,13 @@ For size_x/y ImRAD follows ImGui convention which is:
 
 * **size_x > 0** specifies **fixed width**. For example ImRAD sets Input's size_x=200 by default.
 
-* **size_x < 0** specifies **anchoring** to the right border of the parent widget. You can use this to make the widget stretch but leave a gap which stays constant when window size changes. Setting size_x = -1 (e.g. the smallest negative value) can be interpreted as a full stretch as 1px gap is not noticeable by the user and it is often used for this purpose.
+* **size_x < 0** specifies **anchoring** to the right border of the parent widget. You can use this to make the widget stretch but leave a gap which stays constant when window size changes. Setting size_x = -1 (e.g. the smallest negative value) can be interpreted as a full stretch as 1px gap is not noticeable by the user and it is often used for this purpose. Anchoring is the easiest way how to achieve widget stretch.
 
    ![image](https://github.com/tpecholt/imrad/assets/1256102/c312dd90-d5e4-4ceb-93df-1785c5a7afa1)
 
    Anchoring can also be activated by resizing the widget with mouse and bringing widget's edge to the parent's edge. Parent's edge is visualized with a red background.
 
-   The disadvantage of anchoring is that if the widget is not last in its row one has to know the size of following widgets to leave enough gap for them.
+   The disadvantage of anchoring is it only works well for the widget who comes last in its row/column. If the widget is not last in its row one has to know the size of following widgets to leave enough gap for them.
 
 * **size_x = 0** requests some sort of **default width** but the exact meaning can differ from widget to widget as implemented in ImGui. For example:
   
@@ -106,11 +106,18 @@ For size_x/y ImRAD follows ImGui convention which is:
 
 * **size_x = stretch**
   
-  This is a part of a new **box layout** mechanism which was first introduced in ImRAD 0.8. Box layout is more flexible than anchoring because it allows to stretch multiple widgets at once and stretched widgets don't need to come last in their rows/columns. It is also more flexible than Horizontal Layout Helper as it allows stretching in vertical direction as well. The downside is box layouts are implemented in *imrad.h* so slightly more code will be generated when used.
+  This is a part of a new **box layout** mechanism which was first introduced in ImRAD 0.8. Box layout is more flexible than anchoring and Table Layout because it
+   * works both in horizontal and vertical direction
+   * allows to stretch multiple widgets at once 
+   * stretched widgets don't need to come last in their rows/columns
 
-  ![image](https://github.com/tpecholt/imrad/assets/1256102/56aecf1c-245b-4ce4-837f-3b8b118d3bd1)
+  The downside is box layouts are implemented on top of ImGui functionality so slightly more code will be generated when used.
+
+  ![image](https://github.com/tpecholt/imrad/assets/1256102/739a8925-e858-41d9-bce3-67dde76797b0)
   
-  To use box layouts simply set some of the widget sizes to stretch. Box layout will dynamically calculate position and size of widgets depending on available content width. To achieve widget alignment insert a Spacer widget. Spacer is a widget which only takes space and its dimensions can also be stretched.
+  To use box layouts simply set some of the widget sizes to stretch. Box layout will dynamically calculate position and size of widgets depending on available content width. 
+
+  To achieve widget alignment insert a Spacer widget. Spacer is a widget which only takes space and its dimensions can also be stretched.
 
 .
 
