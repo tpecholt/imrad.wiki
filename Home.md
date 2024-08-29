@@ -18,5 +18,5 @@
 **Android Experiments**
   * [Android Support Roadmap](https://github.com/tpecholt/imrad/wiki/Android-Support-Roadmap)
   * [First Activity](https://github.com/tpecholt/imrad/wiki/Android-Activity)
-  * [Mail List Example](https://github.com/tpecholt/imrad/wiki/Mail-List-Activity)
+  * [CppDraw](https://github.com/tpecholt/cppdraw)
   
