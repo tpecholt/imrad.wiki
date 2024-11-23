@@ -1,5 +1,3 @@
-UPDATED: 08/26/2023
-
 The goal of this tutorial is to learn about dialog styling. Let's say we want to design Windows 11 Security dialog. 
 
 This is a screenshot of how it is supposed to look:
@@ -11,14 +9,12 @@ This is obviously different from ImGui standard Ligt/Dark/Classic styles so we n
 
 ## Create a new style
 
-Let's start by generating an INI file of a default Dark style. You can achieve that from any existing ImGui application. Just set the style to dark and call `ImRad::SaveStyle` function. Alternatively copy some existing style.
+Let's start by generating an INI file of a default Dark style. You can achieve that in ImRAD by selecting Dark style and pushing the Clone button next to it. Alternatively copy some existing style file manually, they are stored under the *style* folder. Give it a new name "win11".
 
 If you inspect the generated file you find **colors**, **variables**, **fonts** and **imrad.colors** sections. **Colors** and **variables** directly follow `ImGuiStyle` fields. **fonts** section describes fonts used in the application. `LoadStyle` will load the fonts and register them in your app. **imrad.colors** section defines some additional colors which will be used by ImRAD designer for hovering, selecting or positioning new item. This is because these colors depend on the style colors used.
 
-First move the INI file into your *ImRAD/style* folder and name it as win11.ini. 
-
 ### Fonts section
-We are going to use Roboto-Medium.ttf font - it should be present in the *style* folder already. But we also need a bold version (see the **Publisher** text label). Bold and italic font variants are usually supplied in a separate TTF files. As Roboto is a free google font download a variant called Roboto-Bold.ttf and place it to the *style* folder as well. Roboto may not be the same font used in the windows dialog but it looks similar.
+We are going to use Roboto-Medium.ttf font - it should be present in the *style* folder already. But we also need a bold version (see the **Publisher** text label). Bold and italic font variants are usually supplied in separate TTF files. As Roboto is a free google font download a variant called Roboto-Bold.ttf and place it to the *style* folder as well. Roboto may not be the same font used in the windows dialog but it looks similar.
 
 We need to add corresponding font descriptions to the fonts section. When looking at the windows dialog title the basic dialog font is rather small so set it that way (code name of the default font doesn't matter, the first font listed will be taken as default):
 ```
@@ -103,7 +99,7 @@ The dialog now looks like this:
 
 ### Dialog buttons
 
-Insert Allow and Cancel buttons below the child section. Both buttons should stretch with the dialog but leave certain space around. To achieve this in ImGui one needs to use `Table` widget as a layout mechanism and remove its header and borders. Or we can use the horizontal layout helper which will generate table layout for us:
+Insert Allow and Cancel buttons below the child section. Both buttons should stretch with the dialog but leave certain space around. One way to achieve this is to use box sizers by setting both buttons to stretch mode. Other way to achieve this as used in this tutorial is to use a `Table` widget as a layout mechanism for the buttons and remove its header and borders. We can use the horizontal layout helper from the toolbar which will generate table layout for us:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/409b6220-eeeb-49eb-8c3a-d45139d24659)
 
@@ -126,7 +122,7 @@ Save the designed dialog under some sensible such as *win_security_dlg.h*. By do
 
 ### Applying created style in your app
 
-As explained before the INI file with style description can also be used to load the style in your app. Copy the INI style from ImRAD folder to your project folder and use following code:
+As explained before the INI file with style description can also be loaded in your app. Copy the INI style from ImRAD folder to your project folder and use following code:
 ```cpp
 ImRad::LoadStyle("win11.ini");
 ```
