@@ -12,13 +12,15 @@ Size of the widgets in each dimension can be either:
 * **anchored** to the parent's right/bottom edge
 * **stretched** in a box layout
 
+<br>
+
 ## Widget Placement
 
-### Standard Layout
+### 1. Standard Layout
 
 This is the default layout supported by ImRAD. 
 
-New widget can be placed to the side of an existing widget (`ImGui::SameLine`) or as the first widget in the new row above or below. Window padding and spacing is respected. After selecting new widget from the Palette move cursor over the window and observe that horizontal / vertical / rectangular marker appears. 
+New widget can be placed to the side of an existing widget (`ImGui::SameLine`) or as the first widget in the new row above or below. Current window padding and spacing is respected. After selecting new widget from the Palette move cursor over the window and observe that horizontal / vertical / rectangular marker appears. 
 
 Rectangular marker is shown when the widget is going to be the first widget in its parent:
 
@@ -36,8 +38,9 @@ When widget is placed inside another widget (such as Child widget) markers chang
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/4ce32e2c-ef79-4140-8225-7855e1391a75)
 
+<br>
 
-### Column Layout
+### 2. Column Layout
 
 Columns layout widgets in such a way that first widgets on each row in the column will be positioned on the same x-coordinate. Columns themselves contain widgets in a standard row layout.
 
@@ -45,7 +48,7 @@ Currently these two widgets allow to layout their children in columns:
 
 * **Child** - uses original ImGui column functionality which ImGui probably deprecated by now but it can still be occasionally useful. You can specify column count and optional column border. 
 
-* **Table** - uses configurable columns which allow to specify stretch or fixed policy through the Table Columns dialog. When table borders and header is hidden Table can be used as a general layouting mechanism. In simple cases such Table can be created automatically by using the Table Layout Helper from the toolbar but usually box layouts as introduced in ImRAD 0.8 are a more natural option.
+* **Table** - uses configurable columns which allow to specify stretch or fixed policy through the Table Columns dialog. If table borders and header is hidden Table works as a general layout mechanism. In simple cases such Table can be created automatically by using the Table Layout Helper from the toolbar but usually box layouts as introduced in ImRAD 0.8 are a more natural option.
 
 To use column layout first set the column properties in one of these two parent widgets. Then when you are inserting a child widget follow the markers as usual. To specify the widget belongs to the next column set its **nextColumn** property. This will also shift all subsequent widgets to their next columns:
 
@@ -53,73 +56,97 @@ To use column layout first set the column properties in one of these two parent 
 
 Here the new widget will be inserted as last in the first column. If you set its nextColumn it will move the widget to the next column and other widgets will be shifted too (because currently the nextColumn property of the next widget is not reset). The checkbox from the last column will move into the first column but second row.
 
+Some widgets can be set to stretch through all available columns - see *Selectable.SpanAllColumns*. This applies only to the widget background and can be used for table row highlighting:
 
-### Free Positioning
+![image](https://github.com/user-attachments/assets/517e5230-bdd0-41b9-97f0-287a32e16e70)
 
-When inserting a widget press and hold the Ctrl key. The mouse cursor will change into crosshair and rectangular marker will appear to denote the selected parent widget. When a widget is inserted it will take the closest parent's corner as a reference so even when parent's size changes the distance to the referenced corner will be kept constant. Which corner is referenced is denoted by the small triangle sitting at one of the widget's corners:
+<br>
+
+### 3. Free Positioning
+
+When inserting a widget press and hold the Ctrl key. The mouse cursor will change into a crosshair and rectangular marker will appear to denote the selected parent widget. When a widget is inserted it will take the closest parent's corner as a reference so even when parent's size changes the distance to the referenced corner will be kept constant. Which corner is referenced is denoted by the small triangle sitting at one of the widget's corners:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/c5ef2771-8209-4116-bb0e-a19498c3f5d5)
 
-Alternatively you can switch a widget into free positioning by checking its **overlayPos** property. Positivity or negativity of *pos_x/y* values will determine the referenced parent corner. 
+Alternatively you can switch a widget into free positioning by setting its **overlayPos** property. This will allow you to specify additional anchoring options such as hrorizontal or vertical centering.
 
-Holding Ctrl will work even when copy pasting widget from clipboard.
+**Note**: Holding Ctrl will work even when copy pasting widget from a clipboard.
 
-.
+<br>
 
 ## Padding - Spacing - Indent
 
-The benefit of standard and column layout is inserted widgets will always respect **window padding** (gap between the parent borders and widget) and **spacing** (inner gap between widgets). This way your dialogs stay consistent. 
+The benefit of standard and column layout is inserted widgets will always respect **window padding** (gap between the parent borders and widget) and **spacing** (inner gap between widgets). This way your dialog looks stay consistent. 
 
-You can edit these values in parent widget **style** property or globally in the custom style INI file. You can also specify a gap in multiplies of these values by using the widget **spacing/indent** property. 
+You can edit these values in parent widget **Appearance** section property or globally in the custom style INI file. For a selected widget you can also specify a gap in multiplies of these values by using the widget **spacing/indent** property in its **Layout** section. 
 
-.
+<br>
 
 ## Widget's Size
 
-Some widgets don't allow to specify size at all f.e. *Text, Checkbox or Radio Button* widgets. It's because ImGui calculates size from their label dimensions (use *Selectable* as a *Text* widget replacement when setting size or alignment is required).
+Some widgets don't allow to specify size at all f.e. *Text, Checkbox or Radio Button* widgets. It's because ImGui calculates size from their label dimensions. 
+
+* **Note**: Use *Selectable* as a *Text* widget replacement when setting size or alignment is required. You can deactive the selection effect by setting it to *readOnly*. 
 
 Some widgets like *Input, Combo* allow to specify horizontal **size_x** only.  
 
-Several other widgets allow to set both **size_x** and **size_y**. For example *Multiline Input, Child, Table* and *Spacer*
+Several other widgets allow to set both **size_x** and **size_y**. For example *Multiline Input, Child, Table* and *Spacer*.
+
+<br>
 
 For size_x/y ImRAD follows ImGui convention which is:
 
-* **size_x > 0** specifies **fixed width**. For example ImRAD sets Input's size_x=200 by default.
+#### 1. size_x > 0
+specifies **fixed width**. For example ImRAD sets Input's size_x=200 by default.
 
-* **size_x < 0** specifies **anchoring** to the right border of the parent widget. You can use this to make the widget stretch but leave a gap which stays constant when window size changes. Setting size_x = -1 (e.g. the smallest negative value) can be interpreted as a full stretch as 1px gap is not noticeable by the user and it is often used for this purpose. Anchoring is the easiest way how to achieve widget stretch.
+#### 2. size_x < 0 
 
-   ![image](https://github.com/tpecholt/imrad/assets/1256102/c312dd90-d5e4-4ceb-93df-1785c5a7afa1)
+specifies **anchoring** to the right border of the parent widget. You can use this to make the widget stretch but leave a gap which stays constant when window size changes. Setting size_x = -1 (e.g. the smallest negative value) can be interpreted as a full stretch as 1px gap is not noticeable by the user and it is often used for this purpose. Anchoring is the easiest way to achieve widget stretch.
 
-   Anchoring can also be activated by resizing the widget with mouse and bringing widget's edge to the parent's edge. Parent's edge is visualized with a red background.
+![image](https://github.com/tpecholt/imrad/assets/1256102/c312dd90-d5e4-4ceb-93df-1785c5a7afa1)
 
-   The disadvantage of anchoring is it only works well for the widget who comes last in its row/column. If the widget is not last in its row one has to know the size of following widgets to leave enough gap for them.
+Anchoring can also be activated by resizing the widget with mouse and bringing widget's edge to the parent's edge. Parent's edge is visualized with a red background.
 
-* **size_x = 0** requests some sort of **default width** but the exact meaning can differ from widget to widget as implemented in ImGui. For example:
+The disadvantage of anchoring is it only works well for the widget which comes last in its row/column. If the widget is not last in its row one has to know the size of following widgets to leave enough gap for them.
+
+#### 3. size_x = 0 
+
+This requests some sort of **default width** but the exact meaning can differ from widget to widget as implemented in ImGui. For example:
   
-  * Button size_x=0 will cause the size to be calculated from its label dimension (you can add adjust frame padding to achieve margins). 
+  * Button size_x=0 will cause the size to be calculated from its label dimension (you can add set Button.padding to achieve margins). 
   
   * Table size_x=0 means take all available width (**anchoring**). 
   
   * Input size_x=0 means take all available width except a fixed gap for a potential label on the right side of the widget (**anchoring**).
   
-  Because in ImGui the meaning of zero size value varies I don't recommend to use it for anchoring at all.
+Because in ImGui the meaning of zero size value varies I don't recommend to use it for anchoring at all.
 
-* **size_x = stretch**
+**Note**: In general because the effect of size_x=0 is not predictable placing such widget in a box sizer may not always work well. Box sizer interprets it as a default size which can then be queried by `ImGui::GetItemRect` but this will break for e.g. `ImGui::Selectable` which will do the size anchoring. To prevent this `ImRad::Selectable` size_x=0 behavior was changed to calculate its size from the label dimension. It would be great if ImGui could unify this at some point but it is not happening yet.
+
+#### 4. size_x = stretch
   
-  This is a part of a new **box layout** mechanism which was first introduced in ImRAD 0.8. Box layout is more flexible than anchoring and Table Layout because it
+This is a part of a new **box layout** mechanism which was first introduced in ImRAD 0.8. Box layout is more flexible than anchoring and Table Layout because it
    * works both in horizontal and vertical direction
    * allows to stretch multiple widgets at once 
    * stretched widgets don't need to come last in their rows/columns
 
-  The downside is box layouts are implemented on top of ImGui functionality so slightly more code will be generated when used.
-
-  ![image](https://github.com/tpecholt/imrad/assets/1256102/739a8925-e858-41d9-bce3-67dde76797b0)
+The downside is box layouts are implemented on top of ImGui functionality so slightly more code will be generated when used.
   
-  To use box layouts simply set some of the widget sizes to stretch. Box layout will dynamically calculate position and size of widgets depending on available content width. 
+To use box layouts simply set some of the widget sizes to stretch. Box layout will dynamically calculate size of widgets in the given column or row depending on the available parent width. 
 
-  To achieve widget alignment insert a Spacer widget. Spacer is a widget which only takes space and its dimensions can also be stretched.
+![image](https://github.com/user-attachments/assets/cebcecde-0e37-4e98-a906-26a3d92e331b)
 
-.
+<br>
+
+## Widget's alignment
+
+Few widgets support this naturally e.g. anchored `Selectable`. 
+
+For all other widgets insert a Spacer widget. Spacer is a widget which only takes space and its dimensions can also be stretched.
+
+![image](https://github.com/tpecholt/imrad/assets/1256102/739a8925-e858-41d9-bce3-67dde76797b0)
+
+<br>
 
 ## Dialog Units
 
