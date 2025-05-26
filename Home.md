@@ -11,7 +11,7 @@
   * [Custom Dialog Styles](https://github.com/tpecholt/imrad/wiki/Dialog-Styling)
 
 **Data Binding**
-  * [Data Binding](https://github.com/tpecholt/imrad/wiki/Data-Binding)
+  * [Data Binding & Events](https://github.com/tpecholt/imrad/wiki/Data-Binding-&-Events)
   * [Generic MessageBox (older)](https://github.com/tpecholt/imrad/wiki/Generic-MessageBox)
   * [Table Filter](https://github.com/tpecholt/imrad/wiki/Table-Filter) 
 
