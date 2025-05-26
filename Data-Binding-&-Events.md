@@ -33,15 +33,11 @@ The expression becomes a part of the generated `Draw()` method. That means it wi
 
 The format of the binding expression depends on the property type:
 
-* **other than string property** - the expression is a regular C++ expression. It may contain literals, variables, operators, function calls etc. For example
+* **other than string property** - the expression is a regular C++ expression. It may contain literals, variables, operators, function calls etc. For example `numRows + 1` is a valid `int` expression.
 
-  `numRows + 1` is a valid `int` expression.
+* **string property** - follows `std::format` string rules but the argument expressions are placed directly inside the `{}` replacement fields. For example `List of all {showError ? "errors" : "notes"}` is a valid string expression.
 
-* **string property** - follows a `std::format` string rules but the argument values are placed directly inside the `{}` replacement fields. For example
-
-  `List of all {showError ? "errors" : "notes"}` is a valid string expression.
-
-**Note**: ImRAD performs only basic expression checking. Incorrect binding expressions may cause the generated code to stop compiling.
+**Note**: ImRAD performs only basic format string checking. Incorrect binding expressions may cause the generated code to stop compiling.
 
 <br>
 
@@ -63,7 +59,7 @@ This will show you a list of all available fields and lets you to create new as 
 
 ### Two-way binding <a name="two-way-binding">
 
-This lets you to change widget state programmatically and still allow user to interact with the widget as well.
+This lets you to change widget state programmatically and still allow user to interact with the widget as well. Examples are `Input.value`, `Checkbox.checked`, `MenuItem.checked` etc.
 
 Two-way binding properties are found inside the *Bindings* section:
 
@@ -83,7 +79,7 @@ and one used for one-way binding:
 
 `Selectable(label, true)`
 
-ImRAD supports both. Upon entering the expression ImRAD will try to detect if the expression is a reference and if so it uses the two-way binding variant. One-way binding variant is used otherwise.
+ImRAD supports both. Upon entering the expression ImRAD will try to detect if the expression is a reference and if so it uses the two-way binding variant. One-way binding variant is used otherwise. Other examples are `RadioButton.checked` and special `forceFocus` property.
 
 If you entered a variable reference but you still want to use one-way binding (so the user can't change the widget state) use parenthesis like this:
 
