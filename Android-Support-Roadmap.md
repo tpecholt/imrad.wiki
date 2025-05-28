@@ -1,10 +1,10 @@
 ## Development Status
 
-Recently ImRAD was enhanced to generate GUI code for Android devices. Although ImGui officially supports Android platform it is a minimal effort approach and it has very rough edges out of the box. 
+ImRAD was enhanced to generate GUI code for Android devices. Although ImGui officially supports Android platform it is a minimal effort approach and it has very rough edges out of the box. 
 
-ImRAD supplies additional routines both in *imrad.h* and in *MainActivity.java* which fix important usability issues and add new functionality such as scrolling by dragging and animations.
+ImRAD supplies additional functionality both in *imrad.h* and in *MainActivity.java* which fix important usability issues like text input and add new features such as scrolling by dragging and animations.
 
-This wiki page will be used as a list of implemented and planned android features so one can get idea what is already working and what is planned.
+This wiki page will be used as a list of implemented and planned android features so one can get idea what is already working and what is ahead.
 
 ## ImGui Fixes
 
@@ -12,13 +12,15 @@ There are few important fixes which need to be applied against current ImGui (ma
 
 * [#6627](https://github.com/ocornut/imgui/issues/6627) - buttons are rendered as clicked after being released. As suggested adding additional `io.AddMousePosEvent(-FLT_MAX, -FLT_MAX)` call fixes the issue.
 
-## Android Features
+There are some usability issues too:
 
-TODO: pictures
+* [#8632](https://github.com/ocornut/imgui/issues/8632)
+
+## Android Features
 
 ### General
 
-* [X] [generate main.cpp, MainActivity.java, AndroidManifest.xml](https://github.com/tpecholt/imrad/assets/1256102/55d132f9-d593-4a1e-b127-39e1fd947f74)
+* [X] generate main.cpp, CMakeLists.txt, MainActivity.java, AndroidManifest.xml from the menu
 
 * [X] generate Material font loading code 
 
@@ -28,6 +30,8 @@ TODO: pictures
 
 * [X] respect display margins and rotated screen
 
+* [ ] better detection of NavBar / StatusBar areas and displayRect calculation
+
 * [ ] set minimal window size for InputTextMultiline, Child to avoid reducing window to a line
 
 ### Look & Feel
@@ -36,7 +40,7 @@ TODO: pictures
 
 * [X] scroll Child content by dragging
 
-* [ ] scrolling animation after end of dragging
+* [ ] residual scrolling after end of dragging
 
 * [X] hide Table/Child scrollbars when not dragged
 
@@ -50,9 +54,9 @@ TODO: pictures
 
 * [ ] animate activity transitions
 
-* [ ] drop down menu buttons
+* [ ] drop down menu buttons (done but popup menu position should be calculated better)
 
-* [ ] animate drop down menu
+* [ ] animate drop down menu appearance
 
 * [ ] when on-screen keyboard is shown scroll content to ensure current widget stays visible
 
@@ -65,3 +69,15 @@ TODO: pictures
 * [X] react on keyboard action button
 
 * [ ] show native TextEdit in place of ImGui Input to support all IME features such as text prediction, cursor zoom, cursor color etc.
+
+### Implement or import new widgets
+
+* [ ] Toggle button
+
+* [ ] Progress Indicator
+
+* [ ] Popup window Grip button
+
+### Things which are out of scope
+
+* [ ] advanced animation such as stretching items when scroll position is at the beginning/end, gradient filling of an item from a place of a touch etc.
