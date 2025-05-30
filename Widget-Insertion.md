@@ -1,4 +1,22 @@
-## Working with Widgets
+## Table of Contents
+
+* [Introduction](#working-with-widgets)
+* [Widget Placement](#widget-placement)
+    * [Standard Layout](#standard-layout)
+    * [Column Layout](#column-layout)
+    * [Free Positioning](#free-positioning)
+    * [Padding - Spacing - Indent](#padding-spacing-indent)
+* [Widget's Size](#widget-size)
+    * [size > 0](#size-greater-than-zero)
+    * [size < 0](#size-less-than-zero)
+    * [size = 0](#size-equals-to-zero)
+    * [size = stretch](#size-stretch)
+* [Widget's alignment](#widget-alignment)
+* [Dialog units](#dialog-units)
+
+<br>
+
+## Working with Widgets <a name="working-with-widgets">
 
 Most widgets (button, checkbox, child...) can be placed onto the window in several ways:
 
@@ -14,9 +32,9 @@ Size of the widgets in each dimension can be either:
 
 <br>
 
-## Widget Placement
+## Widget Placement <a name="widget-placement">
 
-### 1. Standard Layout
+### 1. Standard Layout <a name="standard-layout">
 
 This is the default layout supported by ImRAD. 
 
@@ -40,7 +58,7 @@ When widget is placed inside another widget (such as Child widget) markers chang
 
 <br>
 
-### 2. Column Layout
+### 2. Column Layout <a name="column-layout">
 
 Columns layout widgets in such a way that first widgets on each row in the column will be positioned on the same x-coordinate. Columns themselves contain widgets in a standard row layout.
 
@@ -62,7 +80,7 @@ Some widgets can be set to stretch through all available columns - see *Selectab
 
 <br>
 
-### 3. Free Positioning
+### 3. Free Positioning <a name="free-positioning">
 
 When inserting a widget press and hold the Ctrl key. The mouse cursor will change into a crosshair and rectangular marker will appear to denote the selected parent widget. When a widget is inserted it will take the closest parent's corner as a reference so even when parent's size changes the distance to the referenced corner will be kept constant. Which corner is referenced is denoted by the small triangle sitting at one of the widget's corners:
 
@@ -74,7 +92,7 @@ Alternatively you can switch a widget into free positioning by setting its **ove
 
 <br>
 
-## Padding - Spacing - Indent
+## Padding - Spacing - Indent <a name="padding-spacing-indent">
 
 The benefit of standard and column layout is inserted widgets will always respect **window padding** (gap between the parent borders and widget) and **spacing** (inner gap between widgets). This way your dialog looks stay consistent. 
 
@@ -82,11 +100,11 @@ You can edit these values in parent widget **Appearance** section property or gl
 
 <br>
 
-## Widget's Size
+## Widget's Size <a name="widget-size">
 
 Some widgets don't allow to specify size at all f.e. *Text, Checkbox or Radio Button* widgets. It's because ImGui calculates size from their label dimensions. 
 
-* **Note**: Use *Selectable* as a *Text* widget replacement when setting size or alignment is required. You can deactive the selection effect by setting it to *readOnly*. 
+> **Note**: Use *Selectable* as a *Text* widget replacement when setting size or alignment is required. You can deactive the selection effect by setting it to *readOnly*. 
 
 Some widgets like *Input, Combo* allow to specify horizontal **size_x** only.  
 
@@ -96,10 +114,10 @@ Several other widgets allow to set both **size_x** and **size_y**. For example *
 
 For size_x/y ImRAD follows ImGui convention which is:
 
-#### 1. size_x > 0
+#### 1. size_x > 0 <a name="size-greater-than-zero">
 specifies **fixed width**. For example ImRAD sets Input's size_x=200 by default.
 
-#### 2. size_x < 0 
+#### 2. size_x < 0 <a name="size-less-than-zero">
 
 specifies **anchoring** to the right border of the parent widget. You can use this to make the widget stretch but leave a gap which stays constant when window size changes. Setting size_x = -1 (e.g. the smallest negative value) can be interpreted as a full stretch as 1px gap is not noticeable by the user and it is often used for this purpose. Anchoring is the easiest way to achieve widget stretch.
 
@@ -109,7 +127,7 @@ Anchoring can also be activated by resizing the widget with mouse and bringing w
 
 The disadvantage of anchoring is it only works well for the widget which comes last in its row/column. If the widget is not last in its row one has to know the size of following widgets to leave enough gap for them.
 
-#### 3. size_x = 0 
+#### 3. size_x = 0 <a name="size-equals-to-zero">
 
 This requests some sort of **default width** but the exact meaning can differ from widget to widget as implemented in ImGui. For example:
   
@@ -123,7 +141,7 @@ Because in ImGui the meaning of zero size value varies I don't recommend to use 
 
 **Note**: In general because the effect of size_x=0 is not predictable placing such widget in a box sizer may not always work well. Box sizer interprets it as a default size which can then be queried by `ImGui::GetItemRect` but this will break for e.g. `ImGui::Selectable` which will do the size anchoring. To prevent this `ImRad::Selectable` size_x=0 behavior was changed to calculate its size from the label dimension. It would be great if ImGui could unify this at some point but it is not happening yet.
 
-#### 4. size_x = stretch
+#### 4. size_x = stretch <a name="size-stretch">
   
 This is a part of a new **box layout** mechanism which was first introduced in ImRAD 0.8. Box layout is more flexible than anchoring and Table Layout because it
    * works both in horizontal and vertical direction
@@ -138,7 +156,7 @@ To use box layouts simply set some of the widget sizes to stretch. Box layout wi
 
 <br>
 
-## Widget's alignment
+## Widget's alignment <a name="widget-alignment">
 
 Few widgets support this naturally e.g. anchored `Selectable`. 
 
@@ -148,7 +166,7 @@ For all other widgets insert a Spacer widget. Spacer is a widget which only take
 
 <br>
 
-## Dialog Units
+## Dialog Units <a name="dialog-units">
 
 All the overlay positions and all size values are set in chosen dialog units. The default unit for a new winow is **px** (pixel) and the default unit for Android Activity is **dp** (device independent pixel) but you can change it from the toolbar. 
 
