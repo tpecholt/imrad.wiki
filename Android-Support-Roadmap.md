@@ -2,19 +2,23 @@
 
 ImRAD was enhanced to generate GUI code for Android devices. Although ImGui officially supports Android platform it is a minimal effort approach and it has very rough edges out of the box. 
 
-ImRAD supplies additional functionality both in *imrad.h* and in *MainActivity.java* which fix important usability issues like text input and add new features such as scrolling by dragging and animations.
+ImRAD supplies additional functionality both in *imrad.h* and in *MainActivity.java* which fix important usability issues like text input and adds new features such as scrolling by dragging, long press event and animations.
 
 This wiki page will be used as a list of implemented and planned android features so one can get idea what is already working and what is ahead.
 
 ## ImGui Fixes
 
-There are few important fixes which need to be applied against current ImGui (master/docking) branch. There were reported but not merged for some reasons so you need to apply it manually. You could also vote for the issue on github to raise its importance for the ImGui maintainer:
+There are few important fixes which need to be applied against current ImGui (master/docking) branch. They were reported but not merged for some reasons so you need to apply it manually:
 
 * [#6627](https://github.com/ocornut/imgui/issues/6627) - buttons are rendered as clicked after being released. As suggested adding additional `io.AddMousePosEvent(-FLT_MAX, -FLT_MAX)` call fixes the issue.
 
 There are some usability issues too:
 
-* [#8632](https://github.com/ocornut/imgui/issues/8632)
+* [#7031](https://github.com/ocornut/imgui/issues/7031) - Input text cursor issues
+* [#7871](https://github.com/ocornut/imgui/issues/7871) - TabBar common style
+* [#8632](https://github.com/ocornut/imgui/issues/8632) - Hovering state in drag & drop
+
+You could vote for the issues above to raise their importance for the ImGui maintainer.
 
 ## Android Features
 
@@ -60,6 +64,8 @@ There are some usability issues too:
 
 * [ ] when on-screen keyboard is shown scroll content to ensure current widget stays visible
 
+* [X] add long pressed event (Selectable), generate haptic feedback
+
 ### IME
 
 * [X] replace stock ImGui character input on Android. It's not reliable and doesn't work with certain HW keyboards
@@ -74,10 +80,10 @@ There are some usability issues too:
 
 * [ ] Toggle button
 
-* [ ] Progress Indicator
+* [ ] Circular progress Indicator
 
 * [ ] Popup window Grip button
 
 ### Things which are out of scope
 
-* [ ] advanced animation such as stretching items when scroll position is at the beginning/end, gradient filling of an item from a place of a touch etc.
+* [ ] advanced animation such as stretching items when scroll position is at the beginning/end, radial filling of an item from a place of a touch etc.
