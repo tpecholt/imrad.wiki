@@ -1,6 +1,6 @@
 ## Table of Contents
 
-* [Introduction](#working-with-widgets)
+* [Introduction](#introduction)
 * [Widget Placement](#widget-placement)
     * [Standard Layout](#standard-layout)
     * [Column Layout](#column-layout)
@@ -16,7 +16,7 @@
 
 <br>
 
-## Working with Widgets <a name="working-with-widgets">
+## Introduction <a name="introduction">
 
 Most widgets (button, checkbox, child...) can be placed onto the window in several ways:
 
