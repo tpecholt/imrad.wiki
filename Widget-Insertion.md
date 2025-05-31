@@ -6,13 +6,13 @@
     * [Column Layout](#column-layout)
     * [Free Positioning](#free-positioning)
     * [Padding - Spacing - Indent](#padding-spacing-indent)
-* [Widget's Size](#widget-size)
+* [Widget Size](#widget-size)
     * [size > 0](#size-greater-than-zero)
     * [size < 0](#size-less-than-zero)
     * [size = 0](#size-equals-to-zero)
     * [size = stretch](#size-stretch)
-* [Widget's alignment](#widget-alignment)
-* [Dialog units](#dialog-units)
+* [Widget Alignment](#widget-alignment)
+* [Dialog Units](#dialog-units)
 
 <br>
 
@@ -74,9 +74,10 @@ To use column layout first set the column properties in one of these two parent 
 
 Here the new widget will be inserted as last in the first column. If you set its nextColumn it will move the widget to the next column and other widgets will be shifted too (because currently the nextColumn property of the next widget is not reset). The checkbox from the last column will move into the first column but second row.
 
-Some widgets can be set to stretch through all available columns - see *Selectable.SpanAllColumns*. This applies only to the widget background and can be used for table row highlighting:
+Some widgets can be set to span through all available columns - see *Selectable.SpanAllColumns*. This applies only to the widget background so you can achieve row highlighting if applied to the widget from the first column:
 
 ![image](https://github.com/user-attachments/assets/517e5230-bdd0-41b9-97f0-287a32e16e70)
+
 
 <br>
 
@@ -100,7 +101,7 @@ You can edit these values in parent widget **Appearance** section property or gl
 
 <br>
 
-## Widget's Size <a name="widget-size">
+## Widget Size <a name="widget-size">
 
 Some widgets don't allow to specify size at all f.e. *Text, Checkbox or Radio Button* widgets. It's because ImGui calculates size from their label dimensions. 
 
@@ -150,15 +151,15 @@ This is a part of a new **box layout** mechanism which was first introduced in I
 
 The downside is box layouts are implemented on top of ImGui functionality so slightly more code will be generated when used.
   
-To use box layouts simply set some of the widget sizes to stretch. Box layout will dynamically calculate size of widgets in the given column or row depending on the available parent width. 
+To use box layouts simply set some of the widget sizes to stretch. The size will change to a stretching factor. Box layout will dynamically calculate size of widgets in the given column or row depending on the available parent width and their proportional factors. 
 
 ![image](https://github.com/user-attachments/assets/cebcecde-0e37-4e98-a906-26a3d92e331b)
 
 <br>
 
-## Widget's alignment <a name="widget-alignment">
+## Widget Alignment <a name="widget-alignment">
 
-Few widgets support this naturally e.g. anchored `Selectable`. 
+Few widgets support this naturally e.g. `Selectable` with its sizes set. 
 
 For all other widgets insert a Spacer widget. Spacer is a widget which only takes space and its dimensions can also be stretched.
 
