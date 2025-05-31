@@ -27,15 +27,20 @@ To make the generated code dynamic ImRAD implements **data binding** and **event
 
 **Two-way binding** requires an l-value expression (such as variable reference). It allows for both programmatic widget state change and user interaction where the entered widget value is reported back to the program. An example of this is the `Input` widget value.
 
-**Combined binding** allows for both types of expressions. ImRAD will try to determine if the entered expression is a reference or not and output the appropriate code. This can be useful for certain widgets which support both types (by providing multiple overloads).
+**Combined binding** allows for both types of expressions. ImRAD will try to determine if the entered expression is a reference or not and output the appropriate code. This can be useful for certain widgets which support both types of binding.
 
-The expression becomes a part of the generated `Draw()` method. That means it will be continuously evaluated during the widget drawing phase. It's up to the programmer to provide calculation and caching if the performance is a concern.
+The expression becomes a part of the generated `Draw()` method. That means it will be continuously evaluated during the widget drawing phase. It's up to the programmer to provide early calculation and caching if the performance is a concern.
 
 The format of the binding expression depends on the property type:
 
 * **other than string property** - the expression is a regular C++ expression. It may contain literals, variables, operators, function calls etc. For example `numRows + 1` is a valid `int` expression.
 
-* **string property** - follows `std::format` string rules but the argument expressions are placed directly inside the `{}` replacement fields. For example `List of all {showError ? "errors" : "notes"}` is a valid string expression.
+* **string property** - follows `std::format` rules but the argument expressions are placed directly within the `{}` replacement fields. For example `List of all {showError ? "errors" : "notes"}` is a valid format expression. Width and precision substitution (e.g. `{:{}}`) is not supported.
+  
+  To make the substitution obvious replacement fields are visualized in the designer:
+
+  ![image](https://github.com/user-attachments/assets/cbf4b7a1-02e3-44e8-9b72-2bc5b932bd05)
+
 
 **Note**: ImRAD performs only basic format string checking. Incorrect binding expressions may cause the generated code to stop compiling.
 
@@ -87,6 +92,8 @@ If you entered a variable reference but you still want to use one-way binding (s
 
 Not all widgets support combined data binding. You will be warned if one-way binding expression is entered but only two-way binding is supported.
 
+> **Note**: Reference detection may not always work as detecting it requires a full C++ compiler. Use parenthesis to disambiguate. 
+
 <br>
 
 ### Binding into Arrays <a name="binding-into-arrays">
@@ -122,9 +129,17 @@ Some widgets allow to bind into arrays and show a list of items. These are `Tabl
 <br>
 
 ## Class Wizard <a name="class-wizard">
-TODO
+
+Class wizard lets you manage class fields, rename the window class or create a new inner struct. It is accessible from the toolbar:
+
+![image](https://github.com/user-attachments/assets/ca1a8008-6274-433c-980a-2f2c19b1739e)
 
 <br>
 
 ## Events <a name="events">
-TODO
+
+To assign a new event double click the event property or choose New Method from the popup menu. Existing events can be assigned by picking it from the list:
+
+![image](https://github.com/user-attachments/assets/ab336f2b-820d-462c-9791-3e8c6c917e0a)
+
+You can inspect the code to see what happened (but not code preview as that only shows the content of the Draw() method). 
