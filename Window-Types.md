@@ -25,24 +25,6 @@ Window class name can be changed from the ClassWizard accessible from the tool b
 ImRAD puts each window in a separate files. This helps with code isolation and maintenance. Each window class comes with a global instance variable so it becomes easily accessible from all sources which include it.
 
 
-## Creating a new ImGui App
-
-You need to 
-
-1. Create new C++ project. How to do it depends on the IDE you are using (Visual Studio calls it a solution. Or you can create a CMake projects structure and generate solution out of it).
-
-2. Add *ImGui* and possibly *GLFW* dependency. How to do it again depends on your IDE (In Visual Studio you could add 2 static library sub-projects and fill them with sources downloaded from project websites. Or you can try to run `vcpkg` tool to install them)
-
-3. Add include path pointing to the ImRAD installation / include folder. This will give you access to *imrad.h* which is used by the generated code.
-
-4. Configure ImRAD by adding project-wide preprocessor defines such as `IMRAD_WITH_GLFW` / `IMRAD_WITH_STB` / `IMRAD_WITH_FMT`. 
-
-    **Note**: On Windows I recommend to use `/Zc:__cplusplus` as well so the language version detection in imrad.h works.
-
-5. Add your *main.cpp* file with ImGui initialization code and the event loop. If you don't have your own you can generate it from the same popup menu above. Generated main.cpp will contain GLFW calls (GLFW is a well known cross-platform library for simple window management and OpenGL context initialization which takes care of OS window creation and running the event loop). In case you want to use a different backend supported by ImGui such as DirectX or SDL you need to supply your own `main.cpp`.
-
-    **Note**: For desktop apps you could use *main.cpp* source from [ImGui examples folder](https://github.com/ocornut/imgui/tree/master/examples) as well but certain adjustments are needed. An instance of `ImRad::IOUserData` needs to be passed to `ImGui::GetIO().UserData`. ImRAD uses this structure for various things such as current dpi scaling, imeType type of the active Input widget, long press detection etc. For android apps always generate *main.cpp* source from the ImRAD as the ImGui android example is very limited.
-
 ## Adding window in your app 
 
 1. Design new window and add its generated sources in your project.
