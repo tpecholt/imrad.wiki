@@ -1,5 +1,3 @@
-## Creating a New ImGui App
-
 Basic familiarity with C++ app structure and your IDE of choice is needed. 
 
 Specifically you need to: 
