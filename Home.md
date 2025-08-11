@@ -17,7 +17,7 @@
   * [Table Filter](Table-Filter) 
 
 **Android Experiments**
-  * [First Activity](../Android-Activity)
-  * [Android Support Roadmap](../Android-Support-Roadmap)
+  * [First Activity](Android-Activity)
+  * [Android Support Roadmap](Android-Support-Roadmap)
   * [CppDraw](https://github.com/tpecholt/cppdraw)
   
