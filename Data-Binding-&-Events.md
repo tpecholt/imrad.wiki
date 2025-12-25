@@ -27,7 +27,7 @@ To make the generated code dynamic ImRAD implements **data binding** and **event
 
 **Two-way binding** requires an l-value expression (such as variable reference). It allows for both programmatic widget state change and user interaction where the entered widget value is reported back to the program. An example of this is the `Input` widget value.
 
-**Combined binding** allows for both types of expressions. ImRAD will try to determine if the entered expression is a reference or not and output the appropriate code. This can be useful for certain widgets which support both types of binding.
+**Flexible binding** allows for both types of expressions. ImRAD will try to determine if the entered expression is a reference or not and output the appropriate code. This can be useful for certain widgets which support both types of binding.
 
 The expression becomes a part of the generated `Draw()` method. That means it will be continuously evaluated during the widget drawing phase. It's up to the programmer to provide early calculation and caching if the performance is a concern.
 
