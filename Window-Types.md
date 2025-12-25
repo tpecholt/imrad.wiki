@@ -1,28 +1,30 @@
 ## Window Creation
 
 ImGui allows to create 3 basic types of windows:
-* floating windows
-* popups (such as menus and tooltips) 
+* general windows
+* popups (which close when clicked outside such as menus and tooltips) 
 * modal popups (modal dialogs)
 
 ImRAD supports them together with two additional types:
-* MainWindow (GLFW only)
-* Activity (Android only)
+* MainWindow (requires GLFW library dependency)
+* Activity (Android)
 
 You can create a new window by pressing the New file button (Ctrl+N) and choosing the desired window type. 
 
-![image](https://github.com/user-attachments/assets/ce038569-5893-4042-8a21-c0971b02e040)
+<img width="815" height="371" alt="image" src="https://github.com/user-attachments/assets/014df6db-29b4-4d37-af25-39f0a6e99ebb" />
+<br>
+<br>
 
 You can also change the window type later by setting the *kind* property.
 
 If you save the file ImRAD automatically creates:
 * *.h* and *.cpp* files having the entered name
-* dialog class with an abbreviated name (f.e. for file *my_dlg.h* the dialog class will be named `MyDlg`)
-* global dialog instance (f.e. for file *my_dlg.h* the dialog instance will be named `myDlg`)
+* window class with an abbreviated name (f.e. for file *my_dlg.h* the dialog class will be named `MyDlg`)
+* global window instance (f.e. for file *my_dlg.h* the window instance will be named `myDlg`)
 
 Window class name can be changed from the ClassWizard accessible from the tool bar. This will affect the window instance name as well.
 
-ImRAD puts each window in a separate files. This helps with code isolation and maintenance. Each window class comes with a global instance variable so it becomes easily accessible from all sources which include it.
+ImRAD puts each window in a separate file. This helps with code isolation and maintenance. Each window class comes with one global instance variable so it becomes easily accessible from all sources which include it.
 
 
 ## Adding window in your app 
@@ -35,13 +37,13 @@ ImRAD puts each window in a separate files. This helps with code isolation and m
 
 4. In case you want to invoke a popup from another generated window you need to #include and call `myDlg.Draw()` from within the `Draw` method of the parent window. Generated Draw function contains a TODO comment suggesting this.
 
-Running your app with a floating window should result in a picture similar to this:
+Running your app with a floating window and a text should result in a picture similar to this:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/78f65b3e-70ce-4562-bbb1-f33f851ab717)
 
 Depending on your project setup there may be a console window shown. On Windows this can be suppressed by changing `main` to `wWinMain` and linking with `/SUBSYSTEM:WINDOWS` flag (use add_executable with WIN32 flag in CMake).
 
-## Main Window option
+## MainWindow
 
 If you are designing an app without floating windows (such as dialog based or with a single window always covering the whole area) use the *Main Window* option. By using this option ImRAD generates an additional code which synchronizes GLFW window with the ImGui window and vice versa so they always fit perfectly. 
 
@@ -53,8 +55,8 @@ In user code there is only one difference to keep in mind. MainWindow `Draw()` f
 
 ## Android Activity
 
-ImRAD added a support for android activities - windows covering the whole screen. One of the activities should be marked as *initialActivity* to be shown first. Calling `myActivity.Open()` will automatically close the current activity. 
+ImRAD supports android activities - windows covering the whole screen where only one is shown at the time. One of the activities should be marked as *initialActivity* to be shown first. Calling `myActivity.Open()` will automatically close the current activity and open a new one. 
 
-Please follow separate tutorial to learn more.
+Please follow separate tutorial to learn more about android development.
 
 
