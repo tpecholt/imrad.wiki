@@ -4,7 +4,7 @@
 * [Data Binding](#data-binding)
   * [One-way binding](#one-way-binding)
   * [Two-way binding](#two-way-binding)
-  * [Combined binding](#combined-binding)
+  * [Flexible binding](#flexible-binding)
   * [Binding into arrays](#binding-into-arrays)
 * [Class Wizard](#class-wizard)
 * [Events](#events)
@@ -74,7 +74,7 @@ Here the combo lets you perform common tasks (Rename, New variable) as well as q
 
 <br>
 
-### Combined binding <a name="combined-binding">
+### Flexible binding <a name="flexible-binding">
 
 Some ImGui controls come in two overloads. One used for two-way binding accepts a pointer to store the value:
 
@@ -90,7 +90,7 @@ If you entered a variable reference but you still want to use one-way binding (s
 
 `(checkedVar)`
 
-Not all widgets support combined data binding. You will be warned if one-way binding expression is entered but only two-way binding is supported.
+Not all widgets support flexible data binding. You will be warned if one-way binding expression is entered but only two-way binding is supported.
 
 > **Note**: Reference detection may not always work as detecting it requires a full C++ compiler. Use parenthesis to disambiguate. 
 
@@ -108,15 +108,17 @@ Some widgets allow to bind into arrays and show a list of items. These are `Tabl
 
     Successful array binding is signaled in the Hierarchy tree:
 
-    ![image](https://github.com/user-attachments/assets/29c39bd0-e5f6-4a8c-8419-cf2c511f08c8)
+    <img width="216" height="49" alt="image" src="https://github.com/user-attachments/assets/6dbfd290-fb90-4af7-87a4-7df3f3300b7a" />
+
+    It advises you to use special $item and $index variables for data binding 
 
 2. Next place child widgets to visualize the item. You only need to place widgets for one item. The generated code will use a `for` cycle to show all of them.
 
-    For accessing the current item you may use common indexing syntax `myArray[i]` because the default name for the index is `i`. 
+    For accessing the current item you may use `myArray[i]` because the default name for the index is `i`. 
    
     ![image](https://github.com/user-attachments/assets/652de147-446a-408d-b862-039ab97a5197)
 
-    To make it easier your binding expression can refer to a special `$item` variable. So following bindings are equivalent:
+    But the for loop variable may change. To prevent that your binding expression can refer to a special `$item` and `$index` variables. So following binding is preferred:
 
     ![image](https://github.com/user-attachments/assets/43753ed8-702a-47fb-8fc1-08f194a0a525)
 
@@ -124,7 +126,7 @@ Some widgets allow to bind into arrays and show a list of items. These are `Tabl
 
     ![image](https://github.com/user-attachments/assets/2a88aa69-82b6-46ee-b92c-13ebf8789d4c)
  
-    **Note**: In some cases ImGui may provide you with the current item index without creating a new field. Look into `ImGui::TableGetRowIndex()` and similar.
+    **Note**: In some cases ImGui may provide you with the current item index without creating a new field. Look into `ImGui::TableGetRowIndex()` and similar (imgui_internal.h).
 
 <br>
 
