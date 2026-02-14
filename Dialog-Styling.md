@@ -9,23 +9,18 @@ This is obviously different from ImGui standard Ligt/Dark/Classic styles so we n
 
 ## Create a new style
 
-Let's start by generating an INI file of a default Dark style. You can achieve that in ImRAD by selecting Dark style and pushing the Clone button next to it. Alternatively copy some existing style file manually, they are stored under the *style* folder. Give it a new name "win11".
+Open ImRAD and create a new modal popup (Ctrl+N).
 
-If you inspect the generated file you find **colors**, **variables**, **fonts** and **imrad.colors** sections. **Colors** and **variables** directly follow `ImGuiStyle` fields. **fonts** section describes fonts used in the application. `LoadStyle` will load the fonts and register them in your app. **imrad.colors** section defines some additional colors which will be used by ImRAD designer for hovering, selecting or positioning new item. This is because these colors depend on the style colors used.
+In ImRAD a *style* is a part of a *configuration*. Configurations let you design UI variants like for different platforms or screen rotations. While configurations are specific to the designed window the styles are stored independently as INI files inside the `style/` folder and can be shared by many windows. In this tutorial we keep the default window configuration but we generate a new style for it.
 
-### Fonts section
-We are going to use Roboto-Medium and Roboto-Bold fonts - they should be present in the *style* folder already. If they are not there download it as they are free to use.
+In the toolbar open the Configuration combo box and select Configuration Manager. Click on the New style button. Enter "win11" for a style name and base it on the stock "Dark" style. Ensure the new style is selected for the current configuration. Close the configuration manager. New file "win11.ini" should be created in the `style/` folder. You can quickly open current style for edits by clicking the palette icon next to the configuration combo. Modifications should be picked up immediately as ImRAD watches for changes in the style folder.
 
-We need to add corresponding font descriptions to the fonts section. When looking at the windows dialog title the basic dialog font is rather small so set it that way (code name of the default font doesn't matter, the first font listed will be taken as default):
-```
-Default = "Roboto-Medium.ttf" size 15
-``` 
-Next define a bold variant:
-```
-Bold = "Roboto-Bold.ttf" size 15
-```
+<img width="299" height="96" alt="image" src="https://github.com/user-attachments/assets/af7f546e-04b2-495e-a533-90c9a4b04b2e" />
+<br><br>
 
-> Note: ImGui allows merging multiple fonts into one for example you can load Roboto and merge FontAwesome into it. This way you get access to FontAwesome icons without a need to swap fonts. `ImRad::LoadStyle` supports this as well see the android.ini style for an inspiration.
+> In an older versions of ImRAD the configurations were not present so you would select the style directly from the toolbar.
+
+If you inspect the generated file you find **colors**, **variables**, **fonts** and **imrad.colors** sections. **Colors** and **variables** directly follow `ImGuiStyle` fields. **fonts** section describes fonts used by the window. **imrad.colors** section defines some additional colors which will be used by ImRAD designer for hovering, selecting or positioning new item. This is because these colors depend on the style colors used.
 
 ### Colors section
 
@@ -47,27 +42,36 @@ WindowRounding = 10
 ChildRounding = 0
 ```
 When looking at the dialog all content but the middle child section uses extensive window padding. The child section which we are going to use for the middle part of the dialog (in lighter grey) actually extends to the window borders from left and right side so that means zero padding. There are several ways how to achieve this effect: 
-1. We can set zero WindowPadding and use manual indentation for widgets later. Indentation and spacing is easy to set but it's not that easy to set padding on right and bottom side. For that we would need to insert dummy widgets which makes it more complicated.
-2. Use extensive WindowPadding but set the child section to ignore outer padding. That means no manual indentation/spacing and dummy widgets are needed.
+1. We can set zero `WindowPadding` and use manual indentation for widgets later. Indentation and spacing is easy to set but it's not that easy to set padding on right and bottom side. For that we would need to insert dummy widgets which makes it more complicated.
+2. Use extensive `WindowPadding` but set the child section to ignore outer padding. That means no manual indentation/spacing and dummy widgets are needed.
 
-We go for option 2.
+We go for option two.
 <br>
 ```
 WindowPadding = 30 20
 ``` 
 
+### Fonts section
+We are going to use Roboto-Medium and Roboto-Bold fonts - they should be present in the *style* folder already. If they are not there download it as they are free to use.
+
+We need to add corresponding font descriptions to the fonts section. When looking at the windows dialog title the basic dialog font is rather small so set it that way (code name of the default font doesn't matter, the first font listed will be taken as default):
+```
+Default = "Roboto-Medium.ttf" size 15
+``` 
+Next define a bold variant:
+```
+Bold = "Roboto-Bold.ttf" size 15
+```
+
+> Note: ImGui allows merging multiple fonts into one for example you can load Roboto and merge FontAwesome into it. This way you get access to FontAwesome icons without a need to swap fonts. `ImRad::LoadStyle` supports this as well see the android.ini style for an inspiration.
+
 ### imrad.colors section
 
-Experiment with Hovered, Selected, SnapN colors to get a sensible ImRAD experience.
+Experiment with `Hovered`, `Selected`, `DrawArgs` and `Snap1-5` colors to get a sensible ImRAD experience.
 
 <br>
 
 ## Designing the dialog 
-
-Open ImRAD and create a new modal popup. You should see our new style available in the Style combo box. Select it so ImRAD will remember this dialog should be visualized using our new style.
-
-![image](https://github.com/tpecholt/imrad/assets/1256102/abaa2a00-b901-4ffa-9851-516aeb5d4682)
-
 
 ### High level layout
 
@@ -117,7 +121,7 @@ Save the designed dialog under a suitable name such as *win_security_dlg.h*. By 
 
 ### Applying created style in your app
 
-As mentioned before the style INI file can also be loaded from your app. Copy the INI style from ImRAD folder to your build output folder and use following code:
+As mentioned before the style INI file can also be loaded from your app. Copy the INI style from ImRAD folder to your app folder and use following code:
 ```cpp
 ImRad::LoadStyle("win11.ini");
 ```
