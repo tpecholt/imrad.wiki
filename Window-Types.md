@@ -39,8 +39,8 @@ ImRAD puts each window in a separate file. This helps with code isolation and ma
 3. Window invocation:
 
     * *Floating window* will be shown by default. 
-    * *Popup* needs to be invoked f.e. after some button is pushed. Invocation is done by calling `myDlg.OpenPopup()` function. 
-    * *Modal popup* needs to be invoked too by calling `myDlg.OpenPopup` function. It accepts a callback (or lambda) which will be called after the dialog is dismissed by pressing a button having `modalResult` set (such as Ok, Yes, No etc.). Cancel button and X button don't currently call the callback they only result in closing the dialog.
+    * *Popup* needs to be invoked f.e. after some button is pushed. Invocation is done by calling `myDlg.OpenPopup()`. 
+    * *Modal popup* needs to be invoked too by calling `myDlg.OpenPopup`. It accepts a callback (or lambda) which will be called after the dialog is dismissed by pressing a button having `modalResult` set (such as Ok, Yes, No etc.). Cancel button and X button don't currently call the callback they only result in closing the dialog.
     * *Activity* needs to be open by calling `Open` which also hides the previously shown activity. First activity can be opened automatically by setting its `initialActivity`.
 
 Running your app with a floating window and a text should result in a picture similar to this:
