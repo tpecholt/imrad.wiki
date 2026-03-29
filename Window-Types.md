@@ -22,10 +22,11 @@ If you save the file ImRAD automatically creates:
 * window class with an abbreviated name (f.e. for file *my_dlg.h* the dialog class will be named `MyDlg`)
 * global window instance (f.e. for file *my_dlg.h* the window instance will be named `myDlg`)
 
-Window class name can be changed from the ClassWizard accessible from the tool bar. This will affect the window instance name as well.
+Window class name can be changed from the ClassWizard accessible from the tool bar. This will affect the window instance name as well:
 
-ImRAD puts each window in a separate file. This helps with code isolation and maintenance. Each window class comes with one global instance variable so it becomes easily accessible from all sources which include it.
+ImRAD puts each window in a separate file. This helps with code isolation and maintenance. Each window class comes with one global instance variable so it becomes easily accessible from all sources which include it:
 
+<img width="295" height="28" alt="image" src="https://github.com/user-attachments/assets/45c64f75-0644-4755-a07d-19de6dca8fa9" />
 
 ## Adding window in your app 
 
@@ -33,15 +34,22 @@ ImRAD puts each window in a separate file. This helps with code isolation and ma
 
 2. in *main.cpp* #include generated *h* file. Call `myWindow.Draw()` from your event loop. Calling the `Draw` function is needed even when the window is hidden.
 
-3. In case of a floating window it will be shown by default. In case of popups you need to invoke it first f.e. after some button is pushed. Invocation is done by calling `myDlg.OpenPopup()` function. In case of a modal popup `OpenPopup` accepts a callback (or lambda) which will be called after the dialog is dismissed by pressing a button having `modalResult` set (such as Ok, Yes, No etc.). Cancel button and X button don't currently call the callback they only result in closing the dialog.
+    * If you want to invoke a modal/popup from a parent window you need to #include and call `myDlg.Draw()` from within the `DrawPopups` method of the parent window. Generated Draw function contains a TODO comment suggesting this.
 
-4. In case you want to invoke a popup from another generated window you need to #include and call `myDlg.Draw()` from within the `Draw` method of the parent window. Generated Draw function contains a TODO comment suggesting this.
+3. Window invocation:
+
+    * *Floating window* will be shown by default. 
+    * *Popup* needs to be invoked f.e. after some button is pushed. Invocation is done by calling `myDlg.OpenPopup()` function. 
+    * *Modal popup* needs to be invoked too by calling `myDlg.OpenPopup` function. It accepts a callback (or lambda) which will be called after the dialog is dismissed by pressing a button having `modalResult` set (such as Ok, Yes, No etc.). Cancel button and X button don't currently call the callback they only result in closing the dialog.
+    * *Activity* needs to be open by calling `Open` which also hides the previously shown activity. First activity can be opened automatically by setting its `initialActivity`.
 
 Running your app with a floating window and a text should result in a picture similar to this:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/78f65b3e-70ce-4562-bbb1-f33f851ab717)
 
-Depending on your project setup there may be a console window shown. On Windows this can be suppressed by changing `main` to `wWinMain` and linking with `/SUBSYSTEM:WINDOWS` flag (use add_executable with WIN32 flag in CMake).
+As you can see the ImGui window is embedded inside an OS window which was created by GLFW/SDL/WinApi etc. If you don't want this use the *MainWindow*.
+
+Depending on your project setup there may be an additional console window shown. On Windows this can be suppressed by changing `main` to `wWinMain` and linking with `/SUBSYSTEM:WINDOWS` flag (use add_executable with WIN32 flag in CMake).
 
 ## MainWindow
 
