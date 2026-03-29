@@ -14,9 +14,9 @@ There are few important fixes which need to be applied against current ImGui (ma
 
 There are some usability issues too:
 
-* [#7031](https://github.com/ocornut/imgui/issues/7031) - Input text cursor issues
+* ~[#7031](https://github.com/ocornut/imgui/issues/7031) - Input text cursor issues~
 * [#7871](https://github.com/ocornut/imgui/issues/7871) - TabBar common style
-* [#8632](https://github.com/ocornut/imgui/issues/8632) - Hovering state in drag & drop
+* ~[#8632](https://github.com/ocornut/imgui/issues/8632) - Hovering state in drag & drop~
 
 You could vote for the issues above to raise their importance for the ImGui maintainer.
 
@@ -36,8 +36,6 @@ You could vote for the issues above to raise their importance for the ImGui main
 
 * [ ] better detection of NavBar / StatusBar areas and displayRect calculation
 
-* [ ] set minimal window size for InputTextMultiline, Child to avoid reducing window to a line
-
 ### Look & Feel
 
 * [X] scroll Table content by dragging
@@ -56,7 +54,7 @@ You could vote for the issues above to raise their importance for the ImGui main
 
 * [ ] maximize popup window by dragging
 
-* [ ] animate activity transitions
+* [X] animate activity transitions
 
 * [ ] drop down menu buttons (done but popup menu position should be calculated better)
 
@@ -66,6 +64,8 @@ You could vote for the issues above to raise their importance for the ImGui main
 
 * [X] add long pressed event (Selectable), generate haptic feedback
 
+* [ ] set minimal window size for InputTextMultiline, Child to avoid reducing window to a line
+
 ### IME
 
 * [X] replace stock ImGui character input on Android. It's not reliable and doesn't work with certain HW keyboards
@@ -74,7 +74,7 @@ You could vote for the issues above to raise their importance for the ImGui main
 
 * [X] react on keyboard action button
 
-* [ ] show native TextEdit in place of ImGui Input to support all IME features such as text prediction, cursor zoom, cursor color etc.
+* [ ] show native TextEdit in place of ImGui Input to support all IME features such as text prediction, cursor zoom, voice input etc.
 
 ### Implement or import new widgets
 
