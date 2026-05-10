@@ -46,7 +46,7 @@ You could vote for the issues above to raise their importance for the ImGui main
 
 * [X] hide Table/Child scrollbars when not dragged
 
-* [X] anchor popup windows to the side of an activity
+* [X] allow to anchor popup windows to the side of an activity
 
 * [X] animate popup windows
 
@@ -56,9 +56,11 @@ You could vote for the issues above to raise their importance for the ImGui main
 
 * [X] animate activity transitions
 
-* [ ] drop down menu buttons (done but popup menu position should be calculated better)
+* [X] drop down menu buttons
 
 * [ ] animate drop down menu appearance
+
+* [ ] animate widget size when visibility changes
 
 * [ ] when on-screen keyboard is shown scroll content to ensure current widget stays visible
 
@@ -86,4 +88,4 @@ You could vote for the issues above to raise their importance for the ImGui main
 
 ### Things which are out of scope
 
-* [ ] advanced animation such as stretching items when scroll position is at the beginning/end, radial filling of an item from a place of a touch etc.
+* [ ] advanced animation such as stretching table items when scroll position is at the beginning/end, radial filling of an item from a place of a touch etc.
