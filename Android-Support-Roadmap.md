@@ -38,13 +38,17 @@ You could vote for the issues above to raise their importance for the ImGui main
 
 ### Look & Feel
 
-* [X] scroll Table content by dragging
-
-* [X] scroll Child content by dragging
+* [X] support scrolling Table content by dragging
 
 * [ ] residual scrolling after end of dragging
 
-* [X] hide Table/Child scrollbars when not dragged
+* [X] implement Table refresh button
+
+* [X] support scrolling Child content by dragging
+
+* [ ] allow to scroll activity content by dragging
+
+* [X] hide scrollbars when not dragged
 
 * [X] allow to anchor popup windows to the side of an activity
 
@@ -52,9 +56,9 @@ You could vote for the issues above to raise their importance for the ImGui main
 
 * [X] move popup window by dragging
 
-* [ ] maximize popup window by dragging
+* [ ] support maximizing popup window by dragging
 
-* [X] animate activity transitions
+* [X] animate activity transitions (SlideIn)
 
 * [X] drop down menu buttons
 
@@ -64,17 +68,19 @@ You could vote for the issues above to raise their importance for the ImGui main
 
 * [ ] when on-screen keyboard is shown scroll content to ensure current widget stays visible
 
-* [X] add long pressed event (Selectable), generate haptic feedback
+* [X] add long press event (Selectable), generate haptic feedback
 
 * [ ] set minimal window size for InputTextMultiline, Child to avoid reducing window to a line
+
+* [ ] don't automatically resize activity window when keyboard is shown but find how to anchor selected widgets to it
 
 ### IME
 
 * [X] replace stock ImGui character input on Android. It's not reliable and doesn't work with certain HW keyboards
 
-* [X] support IME keyboard options
+* [X] support IME keyboard options (keyboard type)
 
-* [X] react on keyboard action button
+* [X] support keyboard action buttons
 
 * [ ] show native TextEdit in place of ImGui Input to support all IME features such as text prediction, cursor zoom, voice input etc.
 
