@@ -5,6 +5,7 @@
     * [Standard Layout](#standard-layout)
     * [Column Layout](#column-layout)
     * [Free Positioning](#free-positioning)
+    * [Changing placement after insertion](#changing-placement)
     * [Padding - Spacing - Indent](#padding-spacing-indent)
 * [Widget Size](#widget-size)
     * [size > 0](#size-greater-than-zero)
@@ -93,6 +94,14 @@ Alternatively you can switch a widget into free positioning by setting its **ove
 
 <br>
 
+## Changing Placement after Insertion <a name="changing-placement">
+
+You can use clipboard operations to cut and paste widget to a new location. When pasting the widget markers will guide you through selecting the new placement. It works for multiple widgets selected as well.
+
+Alternatively you can shift the widget position by pressing Alt+left/right arrows.
+
+<br>
+
 ## Padding - Spacing - Indent <a name="padding-spacing-indent">
 
 The benefit of standard and column layout is inserted widgets will always respect **window padding** (gap between the parent borders and widget) and **spacing** (inner gap between widgets). This way your dialog looks stay consistent. 
@@ -169,9 +178,9 @@ For all other cases use Spacer widgets. Spacer is a widget which only takes spac
 
 ## Dialog Units <a name="dialog-units">
 
-All overlay positions and all size values are set in chosen dialog units. The default unit for a new window is **dp** (device independent pixel) so it will adjust automatically with target device DPI settings but you can change it back to pixel units in the Configuration Manager.
+All overlay positions and all size values are set in chosen dialog units. The default unit for a new window is **dp** (device independent pixel) which will adjust automatically to the target device DPI settings but you can change it back to pixel units in the Configuration Manager.
 
-dp is meant to be roughly equal to the px on a medium density screen. On devices with different screen density (such as phones) a DPI scaling factor is applied. Switching dialog unit to dp causes the generated code to multiply dimension values by `ImRad::IOUserData::dpiScale`. DpiScale is calculated from device DPI in the generated *main.cpp*. 
+dp is meant to be roughly equal to the px on a medium density screen. Depending on the screen density a DPI scaling factor is applied. Switching dialog unit to dp causes the generated code to multiply dimension values by `ImRad::IOUserData::dpiScale`. dpiScale is calculated from device DPI in the generated *main.cpp*. 
 
 DPI aware UI should:
 
