@@ -21,10 +21,10 @@
 Most widgets (button, checkbox, child...) can be placed onto the window in several ways:
 
 * **standard layout** mode - widget will be placed either in the same row or create a new row
-* **column layout** mode - widgets will be placed in columns that is the x-coordinate of leftmost widgets in the column are equal. Two widgets currently support column mode layout (*Child, Table*).
-* **free-positioning** mode - widget will be aligned to the parent's window corner and it will float above other widgets 
+* **column layout** mode - widgets will be placed in columns where the x-coordinate of leftmost widgets in the column are equal. Two widgets currently support column mode layout (*Child, Table*).
+* **free-positioning** mode - widget will be aligned with the parent's window corner or center and it will float above other widgets 
 
-Size of the widgets in each dimension can be either:
+Size of the widget in each dimension can be either:
 
 * **fixed**
 * **anchored** to the parent's right/bottom edge
@@ -38,7 +38,7 @@ Size of the widgets in each dimension can be either:
 
 This is the default layout supported by ImRAD. 
 
-New widget can be placed to the side of an existing widget (`ImGui::SameLine`) or as the first widget in the new row above or below. Current window padding and spacing is respected. After selecting new widget from the Palette move cursor over the window and observe that horizontal / vertical / rectangular marker appears. 
+New widget can be placed to the side of an existing widget (`ImGui::SameLine`) or as the first widget in the new row above or below. Parent window padding and spacing is respected. After selecting new widget from the Palette move cursor over the window and observe that horizontal / vertical / rectangular marker appears as shown below. 
 
 Rectangular marker is shown when the widget is going to be the first widget in its parent:
 
@@ -52,7 +52,7 @@ Horizontal marker is shown when the widget will be placed in a new row:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/3ae83595-af69-4f72-bed8-098385c08c15)
 
-When widget is placed inside another widget (such as Child widget) markers change color to denote the parent is different:
+When widget is placed inside another widget (such as a Child widget) the marker changes color to denote the parent is different:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/4ce32e2c-ef79-4140-8225-7855e1391a75)
 
@@ -60,21 +60,21 @@ When widget is placed inside another widget (such as Child widget) markers chang
 
 ### 2. Column Layout <a name="column-layout">
 
-Columns layout widgets in such a way that first widgets on each row in the column will be positioned on the same x-coordinate. Columns themselves contain widgets in a standard row layout.
+Columns layout widgets in such a way that first widgets in each row in the column will be positioned on the same x-coordinate. Columns themselves contain widgets in a standard row layout.
 
 Currently these two widgets allow to layout their children in columns:
 
-* **Child** - uses original ImGui column functionality which ImGui probably deprecated by now but it can still be occasionally useful. You can specify column count and optional column border. 
+* **Child** - uses original ImGui column functionality which ImGui probably deprecated by now but it can still be occasionally useful as it is easier than working with Tables. You can specify column count and optional column border. 
 
-* **Table** - uses configurable columns which allow to specify stretch or fixed policy through the Table Columns dialog. If table borders and header is hidden Table works as a general layout mechanism. In simple cases such Table can be created automatically by using the Table Layout Helper from the toolbar but usually box layouts as introduced in ImRAD 0.8 are a more natural option.
+* **Table** - uses configurable columns which allow to specify stretch or fixed policy through the Table Columns dialog. If you hide table borders and header the Table works as a general layout mechanism. In simple cases such Table can be created automatically by using the Table Layout Helper from the toolbar but usually box layouts as introduced in ImRAD 0.8 are a more natural option.
 
-To use column layout first set the column properties in one of these two parent widgets. Then when you are inserting a child widget follow the markers as usual. To specify the widget belongs to the next column set its **nextColumn** property. This will also shift all subsequent widgets to their next columns:
+To use column layout first set the column properties in one of these two parent widgets. Then when you are inserting a child widget follow the marker indication. To specify the widget belongs to the next column set its **nextColumn** property. This will also shift all subsequent widgets to their next columns:
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/1b49bd3d-891c-445e-bcff-ff8784eb4b70)
 
-Here the new widget will be inserted as last in the first column. If you set its nextColumn it will move the widget to the next column and other widgets will be shifted too (because currently the nextColumn property of the next widget is not reset). The checkbox from the last column will move into the first column but second row.
+Here the new widget will be inserted as last in the first column. If you set its nextColumn it will move the widget to the next column and subsequent widgets will be shifted too. The checkbox from the last column will move into the first column but second row.
 
-Some widgets can be set to span through all available columns - see *Selectable.SpanAllColumns*. This applies only to the widget background so you can achieve row highlighting if applied to the widget from the first column:
+Some widgets can be set to span through all available columns - see *Selectable.flags.SpanAllColumns*. This applies only to the widget background so you can achieve row highlighting if SpanAllColumns is set to the widget in the first column:
 
 ![image](https://github.com/user-attachments/assets/517e5230-bdd0-41b9-97f0-287a32e16e70)
 
@@ -105,7 +105,7 @@ You can edit these values in parent widget **Appearance** section property or gl
 
 Some widgets don't allow to specify size at all f.e. *Text, Checkbox or Radio Button* widgets. It's because ImGui calculates size from their label dimensions. 
 
-> **Note**: Use *Selectable* as a *Text* widget replacement when setting size or alignment is required. You can deactive the selection effect by setting it to *readOnly*. 
+**Note**: Use *Selectable* as a *Text* widget replacement when setting size or when text alignment is required. You can deactivate the selection effect by setting it to *staticOnly*. 
 
 Some widgets like *Input, Combo* allow to specify horizontal **size_x** only.  
 
@@ -116,7 +116,7 @@ Several other widgets allow to set both **size_x** and **size_y**. For example *
 For size_x/y ImRAD follows ImGui convention which is:
 
 #### 1. size_x > 0 <a name="size-greater-than-zero">
-specifies **fixed width**. For example ImRAD sets Input's size_x=200 by default.
+specifies **fixed width**. For example ImRAD sets Input's size_x=150*dp by default.
 
 #### 2. size_x < 0 <a name="size-less-than-zero">
 
@@ -130,9 +130,9 @@ The disadvantage of anchoring is it only works well for the widget which comes l
 
 #### 3. size_x = 0 <a name="size-equals-to-zero">
 
-This requests some sort of **default width** but the exact meaning can differ from widget to widget as implemented in ImGui. For example:
+This requests some sort of **default width** but unfortunately the exact meaning can differ from widget to widget because that's how it is implemented in ImGui. For example:
   
-  * Button size_x=0 will cause the size to be calculated from its label dimension (you can add set Button.padding to achieve margins). 
+  * Button size_x=0 will cause the size to be calculated from its label dimension (you can add set Button.padding to achieve additional padding). 
   
   * Table size_x=0 means take all available width (**anchoring**). 
   
@@ -151,7 +151,7 @@ This is a part of a new **box layout** mechanism which was first introduced in I
 
 The downside is box layouts are implemented on top of ImGui functionality so slightly more code will be generated when used.
   
-To use box layouts simply set some of the widget sizes to stretch. The size will change to a stretching factor. Box layout will dynamically calculate size of widgets in the given column or row depending on the available parent width and their proportional factors. 
+To use box layouts simply set some of the widget sizes to stretch. The size will change to a proportional stretching factor. Box layout will dynamically calculate size of widgets in the given column or row depending on the available parent's width and widgets' proportional factors. 
 
 ![image](https://github.com/user-attachments/assets/cebcecde-0e37-4e98-a906-26a3d92e331b)
 
@@ -159,9 +159,9 @@ To use box layouts simply set some of the widget sizes to stretch. The size will
 
 ## Widget Alignment <a name="widget-alignment">
 
-Few widgets support this naturally e.g. `Selectable` with its sizes set. 
+Few widgets support text alignment naturally e.g. `Selectable` with its sizes set or Text through horizAlignment.
 
-For all other widgets insert a Spacer widget. Spacer is a widget which only takes space and its dimensions can also be stretched.
+For all other cases use Spacer widgets. Spacer is a widget which only takes space and its dimensions can optionally be stretched.
 
 ![image](https://github.com/tpecholt/imrad/assets/1256102/739a8925-e858-41d9-bce3-67dde76797b0)
 
@@ -169,13 +169,13 @@ For all other widgets insert a Spacer widget. Spacer is a widget which only take
 
 ## Dialog Units <a name="dialog-units">
 
-All the overlay positions and all size values are set in chosen dialog units. The default unit for a new winow is **px** (pixel) and the default unit for Android Activity is **dp** (device independent pixel) but you can change it from the toolbar. 
+All overlay positions and all size values are set in chosen dialog units. The default unit for a new window is **dp** (device independent pixel) so it will adjust automatically with target device DPI settings but you can change it back to pixel units in the Configuration Manager.
 
-dp is meant to be roughly equal to the px on a medium density screen. On devices with  different screen density (such as phones) a custom scaling factor is applied. Switching dialog unit to dp causes the generated code to multiply dimension values by `ImRad::IOUserData::dpiScale`. If you let ImRAD to generate Android *main.cpp* you can see the dpiScale is calculated from device DPI. 
+dp is meant to be roughly equal to the px on a medium density screen. On devices with different screen density (such as phones) a DPI scaling factor is applied. Switching dialog unit to dp causes the generated code to multiply dimension values by `ImRad::IOUserData::dpiScale`. DpiScale is calculated from device DPI in the generated *main.cpp*. 
 
 DPI aware UI should:
 
-* Use *dp* units in all windows
-* Calculate `IOUserData::dpiScale` factor from your screen density (generated android main.cpp does this for you)
-* Scale style dimension values such as padding, spacing by calling `ImGuiStyle::ScaleAllSizes` (generated android main.cpp does this for you).
-* Scale fonts upon loading (generated android main.cpp does this for you).  
+* Use *dp* units in all windows (ImRAD does this for you)
+* Calculate `IOUserData::dpiScale` factor from your screen density (generated main.cpp does this for you)
+* Scale style dimension values such as padding, spacing by calling `ImGuiStyle::ScaleAllSizes` (generated main.cpp does this for you).
+* Style.FontScaleDpi should be set (generated main.cpp does this for you).  
